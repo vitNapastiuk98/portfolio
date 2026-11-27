@@ -66,10 +66,10 @@ export interface EngineeringStudy extends StudyContent {
   readonly relatedSlugs?: readonly string[];
   readonly updatedOn?: string;
   readonly experiment?: boolean;
-  readonly flow: StudyFlow;
-  readonly decisions: readonly StudyDecision[];
-  readonly checks: readonly StudyCheck[];
-  readonly takeaways: readonly string[];
+  readonly flow?: StudyFlow;
+  readonly decisions?: readonly StudyDecision[];
+  readonly checks?: readonly StudyCheck[];
+  readonly takeaways?: readonly string[];
   readonly experience?: {
     readonly contribution: string;
     readonly implemented: readonly string[];

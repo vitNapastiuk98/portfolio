@@ -1,9 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import {
-  additionalProfessionalPreviews,
-  professionalPreviews,
-} from '../../data/professional-previews.data';
+import { professionalPreviews } from '../../data/professional-previews.data';
 
 @Component({
   selector: 'app-work-preview',
@@ -50,19 +47,11 @@ import {
             </a>
           }
         </div>
-        <section class="professional-work__additional" aria-labelledby="additional-work-title">
-          <h3 id="additional-work-title">More engineering work</h3>
-          <div class="professional-work__list">
-            @for (study of additionalStudies; track study.slug) {
-              <a [routerLink]="['/case-studies', study.slug]">
-                <span class="professional-work__list-category">{{ study.category }}</span>
-                <strong>{{ study.title }}</strong>
-                <span class="professional-work__list-summary">{{ study.summary }}</span>
-                <span class="professional-work__list-arrow" aria-hidden="true">↗</span>
-              </a>
-            }
-          </div>
-        </section>
+        <div class="professional-work__view-all">
+          <a class="text-link" routerLink="/case-studies"
+            >View all case studies <span aria-hidden="true">↗</span></a
+          >
+        </div>
         <aside class="professional-work__independent">
           <div>
             <h3>Independent projects</h3>
@@ -78,8 +67,16 @@ import {
       </div>
     </section>
   `,
+  styles: [
+    `
+      .professional-work__view-all {
+        margin-top: var(--space-xl);
+        text-align: center;
+        padding: var(--space-lg) 0;
+      }
+    `,
+  ],
 })
 export class WorkPreviewComponent {
   readonly studies = professionalPreviews;
-  readonly additionalStudies = additionalProfessionalPreviews;
 }

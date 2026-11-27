@@ -75,14 +75,18 @@ import { AnchorTrackingDiagramComponent } from '../../shared/anchor-tracking-dia
                 }
               </ul>
               <span>Implemented workflow · Reconstructed explanation</span>
-            } @else {
+            } @else if (item.takeaways?.[0] || item.flow?.steps) {
               <p class="eyebrow">The engineering challenge</p>
-              <p>{{ item.takeaways[0] }}</p>
-              <ul>
-                @for (step of item.flow.steps; track step.title) {
-                  <li>{{ step.title }}</li>
-                }
-              </ul>
+              @if (item.takeaways?.[0]) {
+                <p>{{ item.takeaways[0] }}</p>
+              }
+              @if (item.flow?.steps) {
+                <ul>
+                  @for (step of item.flow.steps; track step.title) {
+                    <li>{{ step.title }}</li>
+                  }
+                </ul>
+              }
               <span>{{
                 item.experiment
                   ? 'Runnable fixture · Recorded samples · Measurement limits'

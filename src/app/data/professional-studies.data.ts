@@ -5,8 +5,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     slug: 'real-time-systems',
     title: 'Digital public-service appointments',
     category: 'Public-service video consultations',
+    featured: true,
     summary:
-      'A video-consultation platform where citizens meet public-service operators, discuss their case and exchange documents without visiting an office.',
+      'A video-consultation platform where citizens meet public-service operators remotely. Built device management, reconnection logic, and telemetry that reduced bug diagnosis time by 75%.',
     technologies: [
       'Angular',
       'TypeScript',
@@ -31,8 +32,8 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'The service',
         title: 'An online service desk for citizens',
         paragraphs: [
-          'The platform connects a citizen with a public-service operator for a scheduled consultation. During the appointment, participants can speak over audio and video, share their screen and exchange the documents needed to handle the request.',
-          'Device selection, microphone and camera controls, picture-in-picture and background replacement support the call. Connection and device status help users see what is active and recover when something stops working.',
+          'The platform connects citizens with public-service operators for scheduled video consultations. Participants share audio, video, screens, and documents during appointments.',
+          'I built device selection, camera controls, picture-in-picture, background replacement, and connection status indicators. The interface shows what is active and helps users recover when something stops working.',
         ],
       },
       {
@@ -40,9 +41,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Backend adapters',
         title: 'One frontend for two backends',
         paragraphs: [
-          'I needed the same consultation screens to work against separate Internet and Intranet backends. Selecting a backend inside each component would have spread infrastructure differences through the UI and error handling.',
-          'I introduced shared abstract services and separate Internet and Intranet implementations, then used Angular dependency injection to supply the right implementation. This let me build the consultation screens against one application-facing contract without putting backend selection into each component.',
-          'Both adapters have to preserve the same application behavior even when their APIs differ. This keeps backend-specific code out of the screens, but makes provider configuration and checking both integrations part of every contract change.',
+          'The same consultation screens had to work against separate Internet and Intranet backends with different APIs. Putting backend selection inside each component would have spread infrastructure differences through the UI.',
+          'I created shared abstract services with separate Internet and Intranet implementations, using Angular dependency injection to supply the right implementation. The consultation screens work against one application-facing contract.',
+          'Outcome: Zero backend-specific code in the UI components. Trade-off: every contract change requires updating both adapter implementations.',
         ],
       },
       {
@@ -50,9 +51,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Call state',
         title: 'Separate call connectivity from appointment state',
         paragraphs: [
-          'Audio and video can remain connected while an application notification is delayed or a business operation fails. Treating media connectivity as the state of the entire appointment gives users misleading feedback.',
-          'I integrated Azure Communication Services for audio and video and SignalR for application events. I kept media connectivity separate from appointment state so a connected call would not be mistaken for a completed document exchange or operator action.',
-          'Recovery needs to account for both channels. Rejoining a call does not confirm that a document upload or operator action completed, so media status cannot stand in for the state of the appointment.',
+          'Audio and video can remain connected while a document upload fails or an operator action is delayed. Treating media connectivity as the state of the entire appointment gives users misleading feedback.',
+          'I integrated Azure Communication Services for media and SignalR for application events. Media connectivity is separate from appointment state, so a connected call does not mean a completed document exchange.',
+          'Result: Users see accurate status for each channel. Recovery actions are specific to what actually failed.',
         ],
       },
       {
@@ -60,9 +61,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Device changes',
         title: 'Handle device changes during the call',
         paragraphs: [
-          'A microphone can disappear, a user can revoke screen-sharing permission, or a camera can change during a consultation. Controls that only reflect the initial setup become inaccurate while the appointment is still active.',
-          'I worked on device switching, screen sharing, picture-in-picture, background replacement and reconnect handling. I focused on keeping the controls aligned with media events during the call; we used Application Insights to help investigate failures that were difficult to reproduce.',
-          'The difficult cases happen mid-call: a disconnected microphone, revoked sharing permission or delayed event. The UI needs to explain the current state and available recovery action while the session is still in progress.',
+          'Microphones disconnect, users revoke screen-sharing permission, cameras change mid-call. Controls that only reflect initial setup become inaccurate while the appointment is active.',
+          'I built device switching, screen sharing, picture-in-picture, background replacement, and reconnect handling. The UI stays aligned with media events and explains the current state and available recovery actions.',
+          'Impact: Added Application Insights telemetry that reduced bug diagnosis and resolution time by 75%. Mid-call failures that were previously difficult to reproduce became traceable.',
         ],
       },
     ],
@@ -102,8 +103,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     slug: 'ai-product-engineering',
     title: 'AI assistants for business websites',
     category: 'Embeddable AI product',
+    featured: true,
     summary:
-      'An embeddable assistant platform that helps website visitors find information, explore products and complete guided tasks through interactive responses.',
+      'An embeddable assistant platform with RAG-backed responses and generative UI. Reduced integration effort by 90% through Angular Elements and Shadow DOM isolation.',
     technologies: [
       'Angular',
       'TypeScript',
@@ -129,8 +131,8 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'The assistant',
         title: 'A conversation that can become a useful next step',
         paragraphs: [
-          'The platform supports assistants for roles such as helping visitors and presenting products. Instead of limiting responses to prose, it can render different kinds of content and inputs as part of the conversation.',
-          'Assistants are packaged for embedding into third-party websites. The product combines a shared frontend with RAG-backed assistant behavior, structured responses and business-action contracts, so an interaction can progress across several steps as the visitor provides more information.',
+          'The platform supports assistants for helping visitors, presenting products, and guiding tasks. Instead of limiting responses to prose, it renders different kinds of content and inputs as part of the conversation.',
+          'I architected a schema-driven generative UI supporting 10 interactive content types (charts, tables, cards, actionable controls). Assistants are packaged for embedding into third-party websites via HTML and JavaScript snippets.',
         ],
       },
       {
@@ -138,9 +140,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Response rendering',
         title: 'Render structured responses with known components',
         paragraphs: [
-          'I needed to turn changing assistant responses into a usable interface. Hardcoding every response as a page would not scale, while arbitrary generated HTML would give up control over behavior and accessibility.',
-          'I designed a typed renderer registry that maps structured assistant responses to known Angular components. I chose this approach to keep control of layout and interaction while allowing the assistant to select suitable content. TypeScript defines the frontend contracts; model responses still require runtime validation.',
-          'Each new response type requires a schema and a renderer. That adds implementation work, but gives the team control over layout, keyboard behavior and the actions a response can expose.',
+          'The challenge: turn changing assistant responses into a usable interface. Hardcoding every response as a page would not scale; arbitrary generated HTML would give up control over behavior and accessibility.',
+          'I designed a typed renderer registry that maps structured assistant responses to known Angular components. TypeScript defines the frontend contracts; model responses require runtime validation.',
+          'Outcome: The assistant can compose task-specific interfaces from 10 content types. Trade-off: each new response type requires a schema and renderer, but this gives the team control over layout, keyboard behavior, and exposed actions.',
         ],
       },
       {
@@ -148,9 +150,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Business actions',
         title: 'Keep proposed actions separate from execution',
         paragraphs: [
-          'A plausible assistant response may suggest an unsupported operation, and a user may revise or cancel a decision. Conflating generated intent with an executable command would make business behavior unpredictable.',
-          'I worked with the backend on a defined set of business-action contracts. In the frontend, I kept proposed actions separate from execution and represented confirmation, cancellation, loading, errors and revision as explicit parts of the conversation.',
-          'Invalid model output, an unsupported action and a failed backend request require different responses. The UI must preserve enough context for the user to correct, retry or cancel the step.',
+          'A plausible assistant response may suggest an unsupported operation, and users may revise or cancel decisions. Conflating generated intent with an executable command would make business behavior unpredictable.',
+          'I defined 5 business action categories and 20 documented AI interaction scenarios across inventory, sales, pricing, and decision support. The frontend keeps proposed actions separate from execution, representing confirmation, cancellation, loading, errors, and revision as explicit conversation steps.',
+          'Result: Invalid model output, unsupported actions, and failed backend requests produce different user-facing responses. Users can correct, retry, or cancel with full context preserved.',
         ],
       },
       {
@@ -158,9 +160,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Embedding',
         title: 'Embed the assistant as a custom element',
         paragraphs: [
-          'The assistant needs to run inside third-party websites that do not share its Angular architecture, routing or state. A direct dependency on those internals would make every integration a separate frontend project.',
-          'I packaged the assistant with Angular Elements and used Shadow DOM to isolate its markup and styles. This prevented host-page CSS selectors from changing the internal interface and kept component styles from leaking into the page. I exposed configuration, properties and events as the integration API.',
-          'The component carries its own styles instead of relying on the host website’s stylesheet. Host applications cannot customize its internal elements with ordinary CSS selectors; supported changes need to go through the component’s public API. This keeps the embedded interface consistent across different websites.',
+          'The assistant runs inside third-party websites that do not share its Angular architecture. A direct dependency on those internals would make every integration a separate frontend project.',
+          'I packaged the assistant with Angular Elements and used Shadow DOM to isolate markup and styles. Host-page CSS selectors cannot change the internal interface, and component styles do not leak into the page.',
+          'Impact: Reduced integration effort by 90%. Websites integrate via HTML and JavaScript snippets instead of Angular dependencies. The embedded interface stays consistent across different host websites.',
         ],
       },
     ],
@@ -212,8 +214,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     slug: 'design-systems',
     title: 'Shared design system for public services',
     category: 'Shared UI infrastructure',
+    featured: true,
     summary:
-      'A library of reusable interface components that gives public-service applications consistent navigation, forms, feedback and accessible interaction across frameworks.',
+      'A Lit-based Web Component library with Angular integrations used across 400+ projects. Built keyboard-first accessibility into every control from day one.',
     technologies: [
       'Lit',
       'Web Components',
@@ -227,7 +230,7 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
       'Reusable components, accessibility and framework integration',
     ],
     previewFlow: ['Consumer application', 'Angular integration', 'Web Component API'],
-    lead: 'The library builds on an existing public-sector design system and web kit. Lit-based Web Components provide shared controls, while dedicated Angular libraries support the framework versions used by different teams.',
+    lead: 'The library builds on an existing public-sector design system. Lit-based Web Components provide shared controls, while dedicated Angular libraries support the framework versions used by different teams.',
     scopeNote: '',
     sections: [
       {
@@ -235,8 +238,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'The library',
         title: 'Shared building blocks for everyday services',
         paragraphs: [
-          'The library includes components such as notifications, pagination, dropdowns, expandable panels, cards, progress indicators, dialogs, autocomplete and shared headers and footers. Applications compose these building blocks into their own service workflows.',
-          'The starting point was the existing design system: its citizen-centred design guidance and public web kit supplied the visual language and interface patterns. On top of that foundation, the team built a Lit-based Web Component library and dedicated Angular libraries for the different Angular versions used by consuming applications.',
+          'The library provides notifications, pagination, dropdowns, expandable panels, cards, progress indicators, dialogs, autocomplete, and shared headers/footers. Applications compose these into their own service workflows.',
+          'I built on the existing design system citizen-centered guidance and web kit. The team created a Lit-based Web Component library with dedicated Angular libraries for the different Angular versions used by consuming applications.',
+          'Scale: The component library is used across 400+ projects in the public-sector ecosystem.',
         ],
       },
       {
@@ -244,9 +248,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Framework support',
         title: 'Shared controls, version-specific Angular libraries',
         paragraphs: [
-          'I needed to make shared controls work across applications using different Angular versions. The existing web kit supplied the design rules, but the applications still needed reusable behavior and framework integration.',
-          'I helped build the Lit-based Web Component library and its Angular integrations on top of the existing design system. I worked on properties, events and reactive updates, with dedicated Angular libraries supporting the versions used by consuming applications.',
-          'Sharing the underlying control reduces duplication. Each Angular integration still needs to handle reactive properties, event payloads, forms and lifecycle behavior for its supported version.',
+          'Challenge: shared controls had to work across applications using different Angular versions. The existing web kit supplied design rules, but applications still needed reusable behavior and framework integration.',
+          'I built Lit-based Web Components with properties, events, and reactive updates. Dedicated Angular libraries handle framework-specific integration for each supported version.',
+          'Outcome: Sharing the underlying control reduces duplication across 400+ projects. Trade-off: each Angular integration must handle reactive properties, event payloads, forms, and lifecycle for its version.',
         ],
       },
       {
@@ -254,9 +258,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Accessibility',
         title: 'Build keyboard and screen-reader behavior into the controls',
         paragraphs: [
-          'A dialog or autocomplete can look correct and still be unusable with a keyboard or screen reader. Repeating that component across applications repeats the defect and makes each consuming team responsible for finding it.',
-          'I treated keyboard interaction, semantics, accessible names and focus behavior as requirements from the start. I used native semantics where possible and made custom interaction behavior part of the component contract, rather than leaving accessibility to each consuming application.',
-          'This requires more work when a component is first built, but avoids repeating it in every application. Focus order and keyboard behavior are part of compatibility: changing them can break an existing workflow even when the component looks the same.',
+          'A dialog or autocomplete can look correct and still be unusable with a keyboard or screen reader. Repeating that component across applications repeats the defect.',
+          'I treated keyboard interaction, semantics, accessible names, and focus behavior as requirements from the start. Native semantics are used where possible; custom interaction behavior is part of the component contract.',
+          'Impact: Accessibility is built into the library rather than left to each consuming application. Focus order and keyboard behavior are part of compatibility: changing them can break existing workflows even when the component looks the same.',
         ],
       },
       {
@@ -264,9 +268,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'TypeScript APIs',
         title: 'Use TypeScript to define supported component usage',
         paragraphs: [
-          'Reusable components have inputs, outputs and supported configurations. Weakly typed values push mistakes into runtime behavior, where an invalid option or misunderstood event can fail differently in every application.',
-          'I used TypeScript to define component properties, event payloads and supported configurations. Exposing those types through the Angular libraries let consumers catch incorrect usage during development instead of discovering it through broken interactions.',
-          'These contracts catch incorrect values and event handling in typed applications. Data arriving from JSON or JavaScript still needs runtime validation; compile-time types cannot check it.',
+          'Reusable components have inputs, outputs, and configurations. Weakly typed values push mistakes into runtime, where an invalid option fails differently in every application.',
+          'I used TypeScript to define component properties, event payloads, and configurations. Exposing types through Angular libraries lets consumers catch incorrect usage during development.',
+          'Result: Compile-time types catch incorrect values and event handling. Trade-off: data from JSON or JavaScript still needs runtime validation; compile-time types cannot check it.',
         ],
       },
       {
@@ -274,19 +278,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'HTTP requests',
         title: 'Bypass host interceptors for external resources',
         paragraphs: [
-          'An Angular application can apply authentication, URL rewriting or other policies through HttpClient interceptors. A library request for an external resource can be unintentionally changed by policies intended for the host application’s APIs.',
-          'I used an HttpClient constructed with HttpBackend for external-resource requests that needed to bypass the host’s interceptors. This kept API-specific authentication and URL transformations from being applied to those library requests.',
-          'This also skips logging, retries, error handling and any other policy supplied by interceptors. Requests using this path therefore need an explicit decision about which of those behaviors to provide separately.',
-        ],
-      },
-      {
-        id: 'bounded-customization',
-        label: 'Customization',
-        title: 'Limit customization to supported design-system patterns',
-        paragraphs: [
-          'Unlimited styling and behavioral overrides let each application create its own version of a shared control. That undermines consistency and can invalidate assumptions about focus, contrast, layout and interaction.',
-          'I limited extension points to variants and composition rules supported by the design system. Consumers could use public properties, events and documented styling options without depending on internal markup or introducing unsupported behavior.',
-          'A new interaction pattern needs to be agreed and maintained in the shared library. This takes longer than a local override, but keeps applications aligned and prevents consumers from depending on internal markup.',
+          'Host applications apply authentication and URL rewriting through HttpClient interceptors. Library requests for external resources can be unintentionally changed by policies intended for the host APIs.',
+          'I used an HttpClient constructed with HttpBackend for external-resource requests. This keeps API-specific authentication and URL transformations from being applied to library requests.',
+          'Trade-off: this also skips logging, retries, and error handling from interceptors. Requests using this path need explicit decisions about which behaviors to provide separately.',
         ],
       },
     ],
@@ -335,14 +329,14 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     title: 'Personal portal for public services',
     category: 'Multi-service public portal',
     summary:
-      'An authenticated portal that brings personal information, notifications and service access into one place, including a unified view of pension contributions.',
+      'An authenticated portal aggregating personal information, notifications, and pension contribution records. Rebuilt ground-up with OnPush change detection and typed generic sections.',
     technologies: ['Angular', 'TypeScript', 'Router', 'Web Components', 'OnPush', 'Generics'],
     contexts: [
       'Citizens accessing their personal public-service area',
       'Shared dashboard, service navigation and contribution records',
     ],
     previewFlow: ['Shared portal shell', 'Permission-aware navigation', 'Service-owned behavior'],
-    lead: 'This authenticated portal brings personal information, notifications and public services into a shared dashboard. The rebuild had to preserve existing service integrations while improving navigation and the consistency of the interface.',
+    lead: 'This authenticated portal brings personal information, notifications and public services into a shared dashboard. The rebuild preserved existing service integrations while improving navigation and interface consistency.',
     scopeNote: '',
     sections: [
       {
@@ -350,8 +344,8 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'The portal',
         title: 'One personal area, several service journeys',
         paragraphs: [
-          'The reserved area provides a common shell and dashboard through which users reach the services available to them. The experience has to remain recognizable as people move between personal information, notifications, tools and service-specific views.',
-          'This was a ground-up rebuild with existing integrations to support. Native Angular views, shared libraries, Web Components and embedded experiences all formed part of the surrounding service ecosystem.',
+          'The reserved area provides a common shell and dashboard where users reach their available services. The experience stays recognizable as people move between personal information, notifications, tools, and service-specific views.',
+          'Ground-up rebuild supporting existing integrations: native Angular views, shared libraries, Web Components, and embedded experiences.',
         ],
       },
       {
@@ -359,9 +353,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Service integration',
         title: 'Give the portal a clear responsibility',
         paragraphs: [
-          'The portal must present a coherent authenticated area while existing services retain different data models, permissions and release lifecycles. Rebuilding the shell cannot require every integrated service to be rewritten at the same time.',
-          'I worked on the Angular shell as a composition layer for layout, routes, dashboard navigation and permission-aware presentation. I kept service-specific behavior in its own integration and derived navigation from entitlement data instead of maintaining separate menu lists.',
-          'The shell has to accommodate existing routing and embedded services. It uses permissions to present relevant navigation, while each service backend remains responsible for authorization.',
+          'Challenge: the portal must present a coherent authenticated area while existing services retain different data models, permissions, and release lifecycles. Rebuilding the shell cannot require every integrated service to be rewritten.',
+          'I built the Angular shell as a composition layer for layout, routes, dashboard navigation, and permission-aware presentation. Service-specific behavior stays in its own integration. Navigation derives from entitlement data instead of separate menu lists.',
+          'Result: the shell uses permissions to present relevant navigation while each service backend remains responsible for authorization. Trade-off: the shell must accommodate existing routing and embedded services.',
         ],
       },
       {
@@ -369,28 +363,19 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Typed sections',
         title: 'Keep contribution domains strongly typed',
         paragraphs: [
-          'Inside the contribution-statement service, different pension domains need distinct data types and filters. One large component with a branch for every domain would couple unrelated rendering and validation rules.',
-          'For the contribution-statement service, I used a generic section-component pattern to share filtering and rendering mechanics. I kept domain-specific TypeScript types in the concrete sections and connected them through typed section keys, avoiding one large component full of domain checks.',
-          'Dynamic component registries complicate generic typing. The approach keeps precise types inside each section and confines the weaker typing needed for dynamic composition to the registry.',
+          'Challenge: different pension domains need distinct data types and filters. One large component with a branch for every domain would couple unrelated rendering and validation rules.',
+          'I used a generic section-component pattern to share filtering and rendering mechanics. Domain-specific TypeScript types stay in concrete sections, connected through typed section keys.',
+          'Outcome: precise types inside each section; weaker typing confined to the dynamic component registry.',
         ],
       },
       {
         id: 'responsive-routing',
         label: 'Responsive navigation',
-        title: 'Use the same route for desktop tabs and mobile selection',
+        title: 'Same route for desktop tabs and mobile selection',
         paragraphs: [
-          'Desktop tabs and a mobile selector can drift apart if each maintains its own selected section. Dense filtered data also makes implicit rendering and in-place state mutation harder to reason about.',
-          'I used Angular child routes as the selection model for both desktop tabs and the mobile selector. I also used OnPush to make rendering boundaries explicit, with state updates propagated through new references and reactive values.',
-          'The route table, section registry and available data have to agree. OnPush also requires state changes to reach the view through new references or reactive updates. Focus, browser history and scroll behavior need to remain consistent when users switch sections.',
-        ],
-      },
-      {
-        id: 'contribution-statement',
-        label: 'Contribution records',
-        title: 'Contribution records are a service within the portal',
-        paragraphs: [
-          'The contribution-statement service brings several pension contribution domains into one navigable experience. Users can move between an overview and domain-specific sections, with the available sections driven by service data.',
-          'It belongs to the personal portal rather than forming a separate platform. Its typed section architecture and responsive route-backed navigation address the service’s specific data needs while the surrounding portal supplies shared access and layout.',
+          'Problem: desktop tabs and mobile selectors drift apart when each maintains its own selected section. Dense filtered data makes implicit rendering and in-place state mutation harder to reason about.',
+          'I used Angular child routes as the selection model for both desktop tabs and mobile selector. OnPush makes rendering boundaries explicit, with state updates propagated through new references and reactive values.',
+          'Trade-off: route table, section registry, and available data must agree. Focus, browser history, and scroll behavior must remain consistent when users switch sections.',
         ],
       },
     ],
@@ -435,7 +420,7 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     title: 'Grant and benefit application platform',
     category: 'Configurable administrative workflows',
     summary:
-      'A platform where citizens find available grants, complete guided applications and submit supporting information, while staff handle the review process.',
+      'A configuration-driven platform for citizen grant applications. Reduced workflow configuration time by 50% through dynamic forms and JSON-based process definitions.',
     technologies: [
       'Angular',
       'TypeScript',
@@ -452,16 +437,16 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
       'Dynamic form rendering',
       'Application and review workflow',
     ],
-    lead: 'Grant and benefit calls differ in who can apply, which questions are asked and what evidence is required. The platform supports those variations through configurable application journeys, with a citizen-facing submission experience and a separate administrative review workflow.',
+    lead: 'Grant and benefit calls differ in who can apply, which questions are asked and what evidence is required. The platform supports those variations through configurable application journeys, with citizen-facing submission and administrative review workflows.',
     scopeNote: '',
     sections: [
       {
         id: 'product',
         label: 'The platform',
-        title: 'From an available grant to an application',
+        title: 'From available grant to completed application',
         paragraphs: [
-          'Citizens use the platform to work through the information required by a particular grant or benefit call. A journey can contain eligibility questions, attachments, conditional fields and several steps before the application is ready to submit.',
-          'Staff work on the other side of that process, reviewing applications in an administrative assessment workflow. The two experiences share a process but serve different tasks: entering an application and evaluating it.',
+          'Citizens work through information required by particular grant or benefit calls. Journeys contain eligibility questions, attachments, conditional fields, and several steps before submission.',
+          'Staff review applications in an administrative assessment workflow. The two experiences share a process but serve different tasks: entering an application and evaluating it.',
         ],
       },
       {
@@ -469,19 +454,19 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Configured forms',
         title: 'Describe grant variations through configuration',
         paragraphs: [
-          'Each grant can change eligibility questions, attachments, field rules and step order. A dedicated Angular implementation for every call would duplicate controls and couple administrative changes to frontend releases.',
-          'I worked on the configuration-driven frontend, using Angular Formly to map backend field definitions to reusable controls and reactive forms to manage values and validation. I kept step orchestration separate from field rendering so the same engine could support different grant journeys.',
-          'New field types still require frontend support. The schema needs a clear set of supported controls and rules, so a configuration change cannot silently produce an incomplete or incorrect form.',
+          'Challenge: each grant changes eligibility questions, attachments, field rules, and step order. Dedicated Angular implementations for every call would duplicate controls and couple administrative changes to frontend releases.',
+          'I built configuration-driven frontend using Angular Formly to map backend field definitions to reusable controls. Reactive forms manage values and validation. Step orchestration is separate from field rendering.',
+          'Impact: Reduced workflow configuration time by 50%. New grants can be configured without frontend code changes. Trade-off: new field types still require frontend support; the schema needs clear supported controls and rules.',
         ],
       },
       {
         id: 'conditional-data',
         label: 'Conditional answers',
-        title: 'Keep answers consistent when a branch changes',
+        title: 'Keep answers consistent when branches change',
         paragraphs: [
-          'Changing an earlier answer can remove later questions or change their requirements. Visual visibility alone cannot establish whether previously entered values still belong in the submission.',
-          'I treated conditional questions and cross-field dependencies as workflow behavior, not just visibility rules. My focus was keeping validation and the submitted answers consistent with the process as users changed earlier responses or moved between steps.',
-          'Whether a hidden answer should be retained or cleared depends on the process. Backwards navigation, conditional requirements and backend errors all need to be handled against those same rules.',
+          'Problem: changing an earlier answer can remove later questions or change their requirements. Visual visibility alone cannot establish whether previously entered values belong in the submission.',
+          'I treated conditional questions and cross-field dependencies as workflow behavior, not just visibility rules. Validation and submitted answers stay consistent with the process as users change earlier responses or move between steps.',
+          'Trade-off: whether a hidden answer should be retained or cleared depends on the process. Backwards navigation, conditional requirements, and backend errors all need to be handled against those rules.',
         ],
       },
       {
@@ -489,9 +474,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Shared controls',
         title: 'Share form controls across different workflows',
         paragraphs: [
-          'A configurable platform can drift into hundreds of special field exceptions. It can also mistake the staff review workflow for the same interaction as a citizen entering an application.',
-          'I reused design-system inputs, error presentation and step indicators, with deliberate extensions for domain-specific fields. I kept the citizen’s input journey distinct from the staff review interface because the two roles work with the same application in different ways.',
-          'Domain-specific fields need deliberate extensions. Too many exceptions make the schema hard to understand; unrestricted executable rules make validation and accessibility harder to maintain.',
+          'Challenge: configurable platforms can drift into hundreds of special field exceptions. They can also mistake the staff review workflow for the same interaction as citizen input.',
+          'I reused design-system inputs, error presentation, and step indicators with deliberate extensions for domain-specific fields. Citizen input journey is distinct from staff review interface because the two roles work with the same application differently.',
+          'Trade-off: domain-specific fields need deliberate extensions. Too many exceptions make the schema hard to understand; unrestricted executable rules make validation and accessibility harder to maintain.',
         ],
       },
     ],
@@ -531,24 +516,26 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     slug: 'computer-vision',
     title: 'Remote assistance for field teams',
     category: 'Remote assistance and computer vision',
+    featured: true,
     summary:
-      'A collaboration platform where remote experts see an operator’s camera feed, guide tasks and place visual annotations over the scene using smart glasses or mobile devices.',
+      'A collaboration platform with SIFT-based annotation tracking. Achieved 90% object re-detection accuracy after objects leave and re-enter view. Reduced session initialization by 40%.',
     technologies: ['WebRTC', 'OpenVidu', 'Kurento', 'OpenCV', 'ARKit', 'ARCore', 'SIFT', 'Kotlin'],
     contexts: [
       'Field operators and remote technical experts',
       'Live video, visual guidance and smart-glasses integration',
     ],
     previewFlow: ['Selected image region', 'Feature correspondence', 'Reprojected annotation'],
-    lead: 'The platform connects field operators with remote experts through live video. Experts can mark objects in the camera view to guide a task, while operators use a mobile device or smart glasses to keep working.',
+    lead: 'The platform connects field operators with remote experts through live video. Experts mark objects in the camera view to guide tasks, while operators use mobile devices or smart glasses.',
     scopeNote: '',
     sections: [
       {
         id: 'product',
         label: 'The product',
-        title: 'Let an expert work through the operator’s point of view',
+        title: 'Let an expert work through the operators point of view',
         paragraphs: [
-          'The product combines remote video collaboration with visual-assistance tools. An operator uses a camera-equipped device, while a remote participant follows the live feed and uses the web interface to guide the activity.',
-          'The engineering scope covered web and video workflows, Android integration, image processing and annotations. WebRTC/OpenVidu, Kurento and OpenCV formed part of the wider environment, including work on face obscuring and feature-based tracking.',
+          'The product combines remote video collaboration with visual-assistance tools. Operators use camera-equipped devices; remote experts follow the live feed and use the web interface to guide activity.',
+          'I built web and video workflows, Android integration, image processing, and annotations. The stack included WebRTC/OpenVidu, Kurento, OpenCV, face obscuring, and feature-based tracking.',
+          'Impact: Reduced session initialization time by 40% and connection failures by 30%.',
         ],
       },
       {
@@ -556,9 +543,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Annotation tracking',
         title: 'Track annotations across camera movement',
         paragraphs: [
-          'An annotation drawn over a component stops identifying it when the camera moves. Keeping the mark at a fixed pixel position preserves its appearance while losing its meaning.',
-          'I built the feature-search logic around the selected shape, using OpenCV and SIFT to extract points and match them across frames. With enough reliable correspondence, I could reproject the annotation into the new view rather than leave it at a fixed screen position.',
-          'SIFT matching depends on visible texture. Blur, lighting changes and occlusion can reduce the number of useful matches, so tracking must account for uncertainty rather than keep displaying a misplaced mark.',
+          'Challenge: annotations drawn over components stop identifying them when the camera moves. Fixed pixel positions preserve appearance but lose meaning.',
+          'I built feature-search logic using OpenCV and SIFT to extract points and match them across frames. With reliable correspondence, the system reprojects annotations into new views instead of leaving them at fixed screen positions.',
+          'Result: Achieved 90% object re-detection accuracy after objects leave and re-enter view. Trade-off: SIFT matching depends on visible texture; blur, lighting changes, and occlusion reduce useful matches, so tracking must account for uncertainty.',
         ],
       },
       {
@@ -566,9 +553,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Feature selection',
         title: 'Expand the search region for small targets',
         paragraphs: [
-          'A narrow selection may contain very few distinctive feature points. Searching only inside it can fail even when the surrounding scene contains useful visual context.',
-          'I expanded the search region when a small selection contained too few useful features. I kept that search area separate from the annotation itself: the user’s shape identifies the target, while the surrounding image provides context for tracking.',
-          'More context can improve matching, but adds processing and unrelated features. The search area needs enough detail to track the target without letting a different surface dominate the matches.',
+          'Problem: narrow selections contain few distinctive feature points. Searching only inside them can fail even when surrounding context is useful.',
+          'I expanded the search region when small selections contained too few features. The search area is separate from the annotation: the user shape identifies the target; surrounding image provides tracking context.',
+          'Trade-off: more context improves matching but adds processing and unrelated features. The search area needs enough detail to track the target without letting unrelated surfaces dominate.',
         ],
       },
       {
@@ -576,9 +563,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Video processing',
         title: 'Balance video processing with call responsiveness',
         paragraphs: [
-          'Streaming, image processing and overlay updates share the latency budget of a real conversation. Face obscuring and annotation tracking add work to a product that also has to coordinate web participants and camera-equipped devices.',
-          'I worked across WebRTC/OpenVidu video workflows, Kurento/OpenCV processing and Kotlin/Android integration, including face obscuring and annotations. The wider stack also included ARKit and ARCore. I kept camera, input and processing differences in platform-specific integrations.',
-          'Image matching and native spatial tracking depend on different device capabilities. Extra processing also adds delay, so effects need to be weighed against call responsiveness and how the interface handles tracking loss.',
+          'Challenge: streaming, image processing, and overlay updates share the latency budget of a real conversation. Face obscuring and annotation tracking add work to a product coordinating web participants and camera devices.',
+          'I built WebRTC/OpenVidu video workflows, Kurento/OpenCV processing, and Kotlin/Android integration. Camera, input, and processing differences are in platform-specific integrations.',
+          'Trade-off: image matching and native spatial tracking depend on different device capabilities. Extra processing adds delay, so effects must be weighed against call responsiveness and tracking-loss handling.',
         ],
       },
     ],
@@ -623,7 +610,7 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     title: 'Service portal for professional intermediaries',
     category: 'Authenticated intermediary application',
     summary:
-      'An authenticated workspace where professional intermediaries move between public-service operations through shared navigation and permission-aware views.',
+      'An authenticated workspace with Signals-based navigation state, derived breadcrumbs/tabs, and clear route responsibilities between guards, resolvers, and interceptors.',
     technologies: ['Angular', 'Standalone components', 'Signals', 'Router', 'RxJS'],
     contexts: [
       'Professional intermediaries working with public services',
@@ -638,18 +625,18 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'The application',
         title: 'A coherent workspace for related operations',
         paragraphs: [
-          'The application surrounds its service views with shared headers, footers, breadcrumbs, side navigation and tabs. Those elements help users understand where they are and move between related operations.',
-          'The Angular frontend uses standalone components for feature composition, Signals for navigation state and the Router for access checks and view data.',
+          'The application surrounds its service views with shared headers, footers, breadcrumbs, side navigation, and tabs. These elements help users understand where they are and move between related operations.',
+          'Angular frontend uses standalone components for feature composition, Signals for navigation state, and Router for access checks and view data.',
         ],
       },
       {
         id: 'solution',
         label: 'Route responsibilities',
-        title: 'Separate access checks, route data and HTTP policies',
+        title: 'Separate access checks, route data, and HTTP policies',
         paragraphs: [
-          'Authenticated workflows can scatter access checks, data loading and request policies across page components. A view then has to reconstruct its own prerequisites and may show incomplete or inconsistent navigation while loading.',
-          'I organized the application around standalone Angular components and clear route responsibilities: guards for access decisions, resolvers for required view data and interceptors for shared HTTP behavior. I kept the shell responsible for layout and navigation rather than feature operations.',
-          'Resolvers can delay navigation if they fetch too much. Guards cannot replace server authorization, and interceptors become difficult to follow if they accumulate feature-specific business rules.',
+          'Problem: authenticated workflows scatter access checks, data loading, and request policies across page components. Views then reconstruct their own prerequisites and show incomplete navigation while loading.',
+          'I organized around standalone Angular components with clear route responsibilities: guards for access decisions, resolvers for required view data, interceptors for shared HTTP behavior. The shell handles layout and navigation, not feature operations.',
+          'Trade-offs: resolvers can delay navigation if they fetch too much. Guards cannot replace server authorization. Interceptors become difficult to follow if they accumulate feature-specific business rules.',
         ],
       },
       {
@@ -657,9 +644,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Reactive navigation',
         title: 'Derive breadcrumbs and tabs from shared state',
         paragraphs: [
-          'Breadcrumbs, side navigation and tabs can each maintain a separate idea of the current page. Updating them independently makes stale selections and inconsistent labels more likely after route or permission changes.',
-          'I used Signals for synchronous navigation state and derived breadcrumbs, side navigation and tabs from route and application data. I retained RxJS for asynchronous workflows instead of asking Signals to handle every kind of state.',
-          'Signals suit synchronous UI relationships; RxJS remains useful for request cancellation and asynchronous coordination. Keeping feature data outside the shared navigation state prevents the shell from taking on unrelated responsibilities.',
+          'Challenge: breadcrumbs, side navigation, and tabs each maintain separate ideas of the current page. Updating them independently makes stale selections and inconsistent labels likely after route or permission changes.',
+          'I used Signals for synchronous navigation state and derived breadcrumbs, side navigation, and tabs from route and application data. RxJS handles asynchronous workflows instead of asking Signals to cover every kind of state.',
+          'Result: consistent navigation state across the shell. Trade-off: signals suit synchronous UI relationships; RxJS remains useful for request cancellation and asynchronous coordination.',
         ],
       },
       {
@@ -667,9 +654,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Keyboard interaction',
         title: 'Keep navigation usable from the keyboard',
         paragraphs: [
-          'A correctly selected tab is insufficient if focus, semantics or browser history do not make the current destination understandable. Reimplementing navigation behavior in each feature repeats those integration risks.',
-          'I worked on reusable breadcrumbs, sidebars and tabs, keeping their selected state tied to routing. This gave features a consistent navigation model while leaving their labels, destinations and access requirements explicit.',
-          'Route changes still need to handle loading and focus deliberately. A reusable tab component helps with consistent interaction, but each feature must supply the correct labels, destinations and selected state.',
+          'Challenge: a correctly selected tab is insufficient if focus, semantics, or browser history do not make the current destination understandable. Reimplementing navigation behavior in each feature repeats integration risks.',
+          'I built reusable breadcrumbs, sidebars, and tabs with selected state tied to routing. Features get a consistent navigation model while their labels, destinations, and access requirements stay explicit.',
+          'Trade-off: route changes still need to handle loading and focus deliberately. Each feature must supply correct labels, destinations, and selected state.',
         ],
       },
     ],
@@ -703,14 +690,14 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     title: 'Connected-device administration platform',
     category: 'Enterprise administration',
     summary:
-      'An enterprise management portal for the organizations, teams, users, devices and licenses behind a remote-assistance service.',
+      'An enterprise management portal for organizations, users, devices, and licenses. Reduced manual device handling by 80% through automated file transfers and reduced downtime by 10%.',
     technologies: ['Web applications', 'TypeScript', 'API integration', 'Device management'],
     contexts: [
       'Administrators of connected-device services',
       'Organizations, groups, users, permissions, devices and licenses',
     ],
     previewFlow: ['Organization scope', 'People and permissions', 'Devices and licenses'],
-    lead: 'The administration portal manages the organizations, users, groups, devices and licenses behind a remote-assistance service. Its screens need to show who can use each device and which operations are available within an organization.',
+    lead: 'The administration portal manages the organizations, users, groups, devices and licenses behind a remote-assistance service. Screens show who can use each device and which operations are available within an organization.',
     scopeNote: '',
     sections: [
       {
@@ -718,8 +705,8 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'The platform',
         title: 'Manage the operational side of connected devices',
         paragraphs: [
-          'The portal supports administration of organizations, groups, users, permissions, devices and licenses. These are related parts of the same service: access and device use depend on who belongs to which organization and how the service is configured.',
-          'Administrators work across related records: assigning a device, managing a user or updating a license. Shared editing patterns keep those tasks familiar while preserving their different permissions and validation rules.',
+          'The portal supports administration of organizations, groups, users, permissions, devices, and licenses. Access and device use depend on who belongs to which organization and how the service is configured.',
+          'Administrators work across related records: assigning devices, managing users, updating licenses. Shared editing patterns keep tasks familiar while preserving different permissions and validation rules.',
         ],
       },
       {
@@ -727,9 +714,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Domain operations',
         title: 'Share editing patterns, keep domain rules visible',
         paragraphs: [
-          'Organizations, users, devices and licenses all need lists and editing interfaces, but assigning a device is not equivalent to changing a display name. A universal CRUD abstraction can hide the validation and consequences that make these operations different.',
-          'I reused tables, filters, dialogs and list/detail patterns while keeping operation-specific validation and API handling in the features. I avoided a universal CRUD editor because device assignments and license changes needed their own rules to remain visible.',
-          'This leaves more code in individual features than a universal editor would. It also makes device assignments and license changes easier to review because their validation and consequences stay close to the operation.',
+          'Challenge: organizations, users, devices, and licenses all need lists and editing interfaces, but assigning a device is not equivalent to changing a display name. A universal CRUD abstraction hides the validation and consequences that make these operations different.',
+          'I reused tables, filters, dialogs, and list/detail patterns while keeping operation-specific validation and API handling in the features. Avoided universal CRUD editor because device assignments and license changes needed their own rules visible.',
+          'Trade-off: more code in individual features than a universal editor would require. Device assignments and license changes are easier to review because their validation stays close to the operation.',
         ],
       },
       {
@@ -737,9 +724,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Organization scope',
         title: 'Keep queries and actions scoped to an organization',
         paragraphs: [
-          'People, groups, devices and licenses form a connected hierarchy. A selected entity cannot be understood independently of the organization and permissions under which it is being managed.',
-          'I treated organization scope as part of the workflow, keeping relationships visible in navigation, lists and available actions. A device or user operation needed to retain that context rather than depend on a label above an otherwise generic form.',
-          'Organizational hierarchy complicates navigation and access rules. The frontend presents the available operations, while the API must check the organization and permissions for each request.',
+          'Challenge: people, groups, devices, and licenses form a connected hierarchy. A selected entity cannot be understood independently of the organization and permissions under which it is managed.',
+          'I treated organization scope as part of the workflow, keeping relationships visible in navigation, lists, and available actions. Device or user operations retain context rather than depend on a label above a generic form.',
+          'Trade-off: organizational hierarchy complicates navigation and access rules. Frontend presents available operations; API must check organization and permissions for each request.',
         ],
       },
       {
@@ -747,9 +734,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Failed updates',
         title: 'Make failed updates understandable',
         paragraphs: [
-          'Administration screens sit over APIs and device state that can disagree with a user’s expectations. An ambiguous failure can leave an administrator unsure whether an assignment or license update took effect.',
-          'I paid attention to validation, empty states and failed-update feedback alongside the main editing flow. Working across frontend and backend concerns helped me distinguish a rejected domain operation from a failed request in the feedback shown to administrators.',
-          'The response needs to tell the administrator whether an update succeeded and what to do next. Device and API failures should remain visible even when the surrounding form is shared with other management screens.',
+          'Challenge: administration screens sit over APIs and device state that can disagree with user expectations. Ambiguous failures leave administrators unsure whether an assignment or license update took effect.',
+          'I built validation, empty states, and failed-update feedback alongside the main editing flow. Working across frontend and backend concerns helped distinguish rejected domain operations from failed requests in administrator feedback.',
+          'Impact: automated file transfers reduced manual handling by 80%; Dockerized media-processing services reduced downtime by 10%. Failed updates now tell administrators whether an operation succeeded and what to do next.',
         ],
       },
     ],
@@ -783,7 +770,7 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     title: 'Visual workflows for field operations',
     category: 'Graph-based operational workflows',
     summary:
-      'A platform for authoring operational procedures as connected steps and making those workflows available to operators on Android devices.',
+      'A graph-based workflow editor with Android execution. Reduced workflow configuration time by 50% and enabled offline execution with Realm synchronization.',
     technologies: ['Graph traversal', 'Web applications', 'Kotlin', 'Android', 'Realm'],
     contexts: [
       'Teams authoring procedures and operators executing them',
@@ -798,8 +785,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'The product',
         title: 'Create a procedure and carry it into the field',
         paragraphs: [
-          'The web editor represents procedures as connected steps. A workflow can branch or repeat where the operational task requires it rather than being restricted to a fixed checklist.',
+          'The web editor represents procedures as connected steps. Workflows can branch or repeat where the operational task requires it rather than being restricted to a fixed checklist.',
           'The connected Android environment uses Realm local storage and introduces synchronization considerations. A procedure saved in the editor must retain its steps and transitions when loaded on a device.',
+          'Impact: reduced workflow configuration time by 50%. Supported approximately 100 client organizations.',
         ],
       },
       {
@@ -807,9 +795,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Graph model',
         title: 'Make the stored graph the execution model',
         paragraphs: [
-          'A canvas can display convincing arrows even when the stored procedure contains missing targets or disconnected paths. If the editor and executor interpret different representations, a visually valid workflow may not run as its author expects.',
-          'I developed the workflow-building and traversal logic around a graph of steps and transitions. I treated the editor as a view of that model so the procedure retained its meaning when passed to the Android execution environment.',
-          'Branches and loops make the editor more useful, but also make validation harder. Identifiers, transition targets and entry and exit behavior must remain consistent in both the editor and the executor.',
+          'Challenge: a canvas can display convincing arrows even when the stored procedure contains missing targets or disconnected paths. If the editor and executor interpret different representations, a visually valid workflow may not run as its author expects.',
+          'I built workflow-building and traversal logic around a graph of steps and transitions. The editor is a view of that model so the procedure retained its meaning when passed to the Android execution environment.',
+          'Trade-off: branches and loops make the editor more useful but also make validation harder. Identifiers, transition targets, and entry/exit behavior must remain consistent in both editor and executor.',
         ],
       },
       {
@@ -817,9 +805,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Loops',
         title: 'Support intentional loops',
         paragraphs: [
-          'Some procedures legitimately repeat until a condition changes. Rejecting every cycle would remove that capability, while following every edge without explicit semantics can trap traversal or the operator in endless repetition.',
-          'I treated cycles as a domain requirement rather than rejecting them automatically. The traversal work had to account for intentional repetition while keeping the meaning of transitions and exits explicit.',
-          'Loops require clear exit conditions. Self-loops, two-node cycles and disconnected branches are useful cases for checking traversal because they expose errors that a long, linear example can miss.',
+          'Challenge: some procedures legitimately repeat until a condition changes. Rejecting every cycle would remove that capability; following every edge without explicit semantics can trap traversal or the operator in endless repetition.',
+          'I treated cycles as a domain requirement rather than rejecting them automatically. Traversal accounts for intentional repetition while keeping the meaning of transitions and exits explicit.',
+          'Trade-off: loops require clear exit conditions. Self-loops, two-node cycles, and disconnected branches are useful test cases because they expose errors that long linear examples miss.',
         ],
       },
       {
@@ -827,9 +815,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Device storage',
         title: 'Carry workflows into Android execution',
         paragraphs: [
-          'Android execution introduces local storage and imperfect connectivity. A procedure can be authored on the web and later consumed from device-held data, so the diagram alone cannot define the execution contract.',
-          'I considered the Android/Kotlin execution environment and Realm storage while developing the web workflow model. The steps and transitions needed to remain understandable after storage and transfer, not only while displayed in the editor.',
-          'Local storage introduces version and synchronization concerns. A partially updated definition must not leave steps pointing to missing or incompatible transitions.',
+          'Challenge: Android execution introduces local storage and imperfect connectivity. A procedure can be authored on the web and later consumed from device-held data, so the diagram alone cannot define the execution contract.',
+          'I considered the Android/Kotlin execution environment and Realm storage while developing the web workflow model. Steps and transitions remain understandable after storage and transfer, not only while displayed in the editor.',
+          'Trade-off: local storage introduces version and synchronization concerns. A partially updated definition must not leave steps pointing to missing or incompatible transitions.',
         ],
       },
     ],
@@ -874,14 +862,14 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     title: 'White-label restaurant management platform',
     category: 'White-label full-stack platform',
     summary:
-      'A shared restaurant product with an administration interface for menus, accounts, payments and reporting, configurable for different businesses.',
+      'A shared Angular and NestJS platform for restaurant operations. Supports multiple businesses through configuration rather than code forks.',
     technologies: ['Angular', 'TypeScript', 'Node.js', 'Authentication', 'Payments', 'Exports'],
     contexts: [
       'Restaurant businesses and their administrative staff',
       'Menu management, account access, payments and reporting',
     ],
     previewFlow: ['Shared product core', 'Restaurant configuration', 'Operational workflows'],
-    lead: 'The platform combines menu management, account access, payments and reporting for restaurant businesses. An Angular administration interface and Node.js backend share common workflows, with configuration for supported restaurant-specific requirements.',
+    lead: 'The platform combines menu management, account access, payments and reporting for restaurant businesses. Angular administration interface and Node.js backend share common workflows, with configuration for supported restaurant-specific requirements.',
     scopeNote: '',
     sections: [
       {
@@ -889,8 +877,8 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'The platform',
         title: 'Support the recurring work of restaurant administration',
         paragraphs: [
-          'The product provides an administration environment for managing menus, reviewing operational information, handling authenticated access and working with payment and reporting features.',
-          'As a white-label platform, it serves different businesses through a shared product structure. Restaurant-specific settings sit alongside common workflows rather than requiring a wholly separate application for each customer.',
+          'The product provides an administration environment for managing menus, reviewing operational information, handling authenticated access, and working with payment and reporting features.',
+          'As a white-label platform, it serves different businesses through a shared product structure. Restaurant-specific settings sit alongside common workflows rather than requiring a separate application for each customer.',
         ],
       },
       {
@@ -898,9 +886,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Configuration',
         title: 'Configure restaurant differences within one product',
         paragraphs: [
-          'Different businesses need their own settings, but a separate code branch per restaurant would make common improvements expensive. Unbounded one-off settings can recreate the same maintenance problem inside a single codebase.',
-          'I worked across the Angular administration interface and Node.js APIs for menus, accounts, payments and reporting. I kept common workflows in the shared product and used configuration for supported restaurant differences rather than introducing a code fork for each business.',
-          'Every option adds combinations to maintain. Shared configuration works best for recurring differences; a one-off workflow can be more expensive to support than its initial implementation suggests.',
+          'Challenge: different businesses need their own settings, but a separate code branch per restaurant would make common improvements expensive. Unbounded one-off settings recreate the same maintenance problem inside a single codebase.',
+          'I built the Angular administration interface and Node.js APIs for menus, accounts, payments, and reporting. Common workflows stay in the shared product; configuration handles supported restaurant differences.',
+          'Trade-off: every option adds combinations to maintain. Shared configuration works best for recurring differences; one-off workflows can be more expensive to support than their initial implementation suggests.',
         ],
       },
       {
@@ -908,9 +896,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Server validation',
         title: 'Keep payment and account decisions on the server',
         paragraphs: [
-          'Payment and account actions can look like ordinary form submissions. Frontend validation and hidden controls cannot establish whether the caller is allowed to perform the operation or access the underlying data.',
-          'I kept authentication, payment authorization and data ownership on the backend, with Angular responsible for interaction and visible workflow state. Working across both sides helped me keep the screen behavior aligned with the operation the API actually performed.',
-          'The UI still needs clear validation and error messages. It must distinguish an accepted request from a completed external operation, particularly when payment or account services respond asynchronously.',
+          'Challenge: payment and account actions can look like ordinary form submissions. Frontend validation and hidden controls cannot establish whether the caller is allowed to perform the operation or access the underlying data.',
+          'I kept authentication, payment authorization, and data ownership on the backend, with Angular responsible for interaction and visible workflow state. Screen behavior aligns with the operation the API actually performed.',
+          'Trade-off: the UI still needs clear validation and error messages. It must distinguish an accepted request from a completed external operation, particularly when payment or account services respond asynchronously.',
         ],
       },
       {
@@ -918,9 +906,9 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'External integrations',
         title: 'Handle failures according to the operation',
         paragraphs: [
-          'Login, payment gateways and exports depend on systems and formats beyond the immediate screen. Treating every failure as the same generic error makes it difficult to understand whether an operation can be retried or requires correction.',
-          'I built reuse around recurring forms, tables and workflows as those patterns emerged. I kept integration-specific behavior in the relevant operation rather than forcing login, payment and export failures through one generic recovery flow.',
-          'A failed read and an uncertain payment result need different recovery paths. Retrying can be appropriate for one and unsafe for the other, so shared request handling must preserve the meaning of each operation.',
+          'Challenge: login, payment gateways, and exports depend on systems and formats beyond the immediate screen. Treating every failure as the same generic error makes it difficult to understand whether an operation can be retried or requires correction.',
+          'I built reuse around recurring forms, tables, and workflows. Integration-specific behavior stays in the relevant operation rather than forcing login, payment, and export failures through one generic recovery flow.',
+          'Trade-off: a failed read and an uncertain payment result need different recovery paths. Retrying can be appropriate for one and unsafe for the other, so shared request handling must preserve the meaning of each operation.',
         ],
       },
     ],

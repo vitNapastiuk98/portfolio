@@ -15,6 +15,7 @@ export interface ExperienceItem {
   readonly period: string;
   readonly description: string;
   readonly responsibilities: readonly string[];
+  readonly highlights?: readonly string[];
 }
 
 export interface Project {

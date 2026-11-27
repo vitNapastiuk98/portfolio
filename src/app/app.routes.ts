@@ -12,8 +12,19 @@ export const routes: Routes = [
     loadComponent: () => import('./features/home/home.page').then((module) => module.HomePage),
   },
   {
+    path: 'about',
+    loadComponent: () => import('./features/about/about.page').then((module) => module.AboutPage),
+  },
+  {
     path: 'projects',
     loadComponent: () => import('./features/projects/projects.page').then((m) => m.ProjectsPage),
+  },
+  {
+    path: 'case-studies',
+    loadComponent: () =>
+      import('./features/case-studies-page/case-studies.page').then(
+        (module) => module.CaseStudiesPage,
+      ),
   },
   {
     path: 'case-studies/:slug',
