@@ -7,7 +7,7 @@ import { CaseStudyPage } from './case-study.page';
 
 describe('professional case-study pages', () => {
   it.each(professionalStudies)(
-    'renders $slug with scoped examples, diagrams and canonical metadata',
+    'renders $slug with its contribution, tradeoffs and canonical metadata',
     async (study) => {
       await TestBed.configureTestingModule({
         imports: [CaseStudyPage],
@@ -23,10 +23,20 @@ describe('professional case-study pages', () => {
       fixture.detectChanges();
       const root = fixture.nativeElement as HTMLElement;
       expect(root.querySelector('h1')?.textContent).toBe(study.title);
-      expect(root.querySelectorAll('.study-section').length).toBeGreaterThanOrEqual(10);
-      expect(root.querySelector('svg[role="img"]')).toBeTruthy();
-      expect(root.querySelectorAll('.study-code').length).toBeGreaterThanOrEqual(2);
-      expect(root.querySelector('.study-scope-note')?.textContent).toBe(study.scopeNote);
+      expect(root.querySelectorAll('.study-section').length).toBeGreaterThanOrEqual(5);
+      expect(root.textContent).not.toMatch(
+        /INPS|Sirio|HeyVista|Brochesia|Minsait|Indra|CSI Works|Clover|Patronati/i,
+      );
+      if (study.image) {
+        expect(root.querySelector('.professional-study__image img')?.getAttribute('src')).toBe(
+          study.image.src,
+        );
+        expect(root.querySelector('.professional-study__image figcaption')?.textContent).toBe(
+          study.image.caption,
+        );
+      }
+      expect(root.querySelectorAll('.study-code')).toHaveLength(0);
+      expect(root.querySelector('.study-scope-note')).toBeNull();
       expect(
         TestBed.inject(DOCUMENT).querySelector('link[rel="canonical"]')?.getAttribute('href'),
       ).toContain('/case-studies/' + study.slug);

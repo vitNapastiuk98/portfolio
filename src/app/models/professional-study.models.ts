@@ -9,4 +9,11 @@ export interface ProfessionalStudy extends StudyContent {
   readonly contexts: readonly string[];
   readonly previewFlow: readonly string[];
   readonly related: readonly { label: string; path: string }[];
+  readonly image?: {
+    readonly src: string;
+    readonly alt: string;
+    readonly caption: string;
+    readonly width: number;
+    readonly height: number;
+  };
 }

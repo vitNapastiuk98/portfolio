@@ -7,25 +7,16 @@ import { professionalStudies } from '../../data/professional-studies.data';
 import { profile } from '../../data/profile.data';
 import { generatedSiteConfig } from '../../../generated/site-config.generated';
 import { StudyBodyComponent } from '../../shared/study-body.component';
-import { AnchorTrackingDiagramComponent } from '../../shared/anchor-tracking-diagram.component';
-import { ReferenceDialogComponent } from './reference-dialog.component';
-import { AiResponseExampleComponent } from './ai-response-example.component';
 
 @Component({
   selector: 'app-case-study-page',
-  imports: [
-    RouterLink,
-    StudyBodyComponent,
-    AnchorTrackingDiagramComponent,
-    ReferenceDialogComponent,
-    AiResponseExampleComponent,
-  ],
+  imports: [RouterLink, StudyBodyComponent],
   template: `
     @if (study(); as item) {
       <article class="project-study engineering-study professional-study">
         <header class="project-study__header">
           <a class="article-back" routerLink="/" fragment="work">← Selected Engineering Work</a>
-          <p class="eyebrow">{{ item.category }} / Professional engineering</p>
+          <p class="eyebrow">{{ item.category }}</p>
           <h1>{{ item.title }}</h1>
           <p class="project-study__summary">{{ item.summary }}</p>
           <ul class="study-metadata" aria-label="Technologies">
@@ -34,31 +25,28 @@ import { AiResponseExampleComponent } from './ai-response-example.component';
             }
           </ul>
         </header>
-        <aside class="study-brief professional-study__context" aria-label="Professional context">
-          <p class="eyebrow">Professional context</p>
+        <aside class="study-brief professional-study__context" aria-label="Product at a glance">
+          <p class="eyebrow">At a glance</p>
           <ul>
             @for (context of item.contexts; track context) {
               <li>{{ context }}</li>
             }
           </ul>
-          <p>Applied decisions, independently explained.</p>
         </aside>
-        <ng-template #example let-sectionId>
-          @if (item.slug === 'design-systems' && sectionId === 'interaction') {
-            <app-reference-dialog />
-          }
-          @if (item.slug === 'ai-product-engineering' && sectionId === 'rendering') {
-            <app-ai-response-example />
-          }
-          @if (item.slug === 'computer-vision' && sectionId === 'geometry') {
-            <app-anchor-tracking-diagram />
-          }
-        </ng-template>
-        <app-study-body
-          [study]="item"
-          [path]="'/case-studies/' + item.slug"
-          [sectionExample]="example"
-        />
+        @if (item.image; as photo) {
+          <figure class="professional-study__image">
+            <img
+              [src]="photo.src"
+              [alt]="photo.alt"
+              [width]="photo.width"
+              [height]="photo.height"
+              decoding="async"
+            />
+            <figcaption>{{ photo.caption }}</figcaption>
+          </figure>
+        }
+        <app-study-body [study]="item" [path]="'/case-studies/' + item.slug" />
+
         <nav class="study-related" aria-label="Related engineering material">
           <p class="eyebrow">Continue exploring</p>
           @for (related of item.related; track related.path) {

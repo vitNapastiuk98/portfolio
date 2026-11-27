@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { professionalPreviews } from '../../data/professional-previews.data';
+import {
+  additionalProfessionalPreviews,
+  professionalPreviews,
+} from '../../data/professional-previews.data';
 
 @Component({
   selector: 'app-work-preview',
@@ -10,40 +13,29 @@ import { professionalPreviews } from '../../data/professional-previews.data';
       <div class="section-shell">
         <header class="showcase-heading">
           <div>
-            <p class="showcase-kicker">03 / Selected Engineering Work</p>
-            <h2 id="work-preview-title">Engineering Beyond the Interface</h2>
+            <p class="showcase-kicker">03 / Professional experience</p>
+            <h2 id="work-preview-title">Selected work</h2>
           </div>
           <div class="professional-work__intro">
             <p>
-              The most interesting engineering decisions rarely happen in isolation. They emerge
-              from real constraints: complex business workflows, evolving requirements, distributed
-              systems, performance, and the need to keep software maintainable as it grows.
+              Platforms for public services, business websites and field teams. Each project starts
+              with the people using it and the work they need to complete.
             </p>
             <p>
-              These studies explore architectural decisions, implementation approaches, and
-              trade-offs drawn from my work on enterprise applications, AI products, and real-time
-              systems.
+              Explore what each product does, the problems behind it, the solution and the reasoning
+              that shaped it.
             </p>
           </div>
         </header>
         <div class="professional-work__grid">
-          @for (
-            study of studies;
-            track study.slug;
-            let index = $index;
-            let first = $first;
-            let last = $last
-          ) {
+          @for (study of studies; track study.slug; let first = $first) {
             <a
               class="professional-card"
               [class.professional-card--featured]="first"
-              [class.professional-card--wide]="first || last"
               [routerLink]="['/case-studies', study.slug]"
             >
               <div class="professional-card__copy">
-                <p class="professional-card__meta">
-                  <span>{{ (index + 1).toString().padStart(2, '0') }}</span> / {{ study.category }}
-                </p>
+                <p class="professional-card__meta">{{ study.category }}</p>
                 <h3>{{ study.title }}</h3>
                 <p>{{ study.summary }}</p>
                 <ul class="study-metadata" aria-label="Technologies">
@@ -55,24 +47,32 @@ import { professionalPreviews } from '../../data/professional-previews.data';
                   >Read the case study <span aria-hidden="true">↗</span></span
                 >
               </div>
-              <ol class="professional-card__flow" aria-label="Architectural responsibilities">
-                @for (step of study.previewFlow; track step) {
-                  <li>{{ step }}</li>
-                }
-              </ol>
             </a>
           }
         </div>
+        <section class="professional-work__additional" aria-labelledby="additional-work-title">
+          <h3 id="additional-work-title">More engineering work</h3>
+          <div class="professional-work__list">
+            @for (study of additionalStudies; track study.slug) {
+              <a [routerLink]="['/case-studies', study.slug]">
+                <span class="professional-work__list-category">{{ study.category }}</span>
+                <strong>{{ study.title }}</strong>
+                <span class="professional-work__list-summary">{{ study.summary }}</span>
+                <span class="professional-work__list-arrow" aria-hidden="true">↗</span>
+              </a>
+            }
+          </div>
+        </section>
         <aside class="professional-work__independent">
           <div>
-            <h3>Beyond the studies</h3>
+            <h3>Independent projects</h3>
             <p>
-              Explore independently built products, experimental implementations, and open-source
-              engineering work.
+              Products, experiments and open-source work built outside these professional
+              engagements.
             </p>
           </div>
           <a class="text-link" routerLink="/projects"
-            >View Independent Projects <span aria-hidden="true">↗</span></a
+            >Explore independent projects <span aria-hidden="true">↗</span></a
           >
         </aside>
       </div>
@@ -81,4 +81,5 @@ import { professionalPreviews } from '../../data/professional-previews.data';
 })
 export class WorkPreviewComponent {
   readonly studies = professionalPreviews;
+  readonly additionalStudies = additionalProfessionalPreviews;
 }

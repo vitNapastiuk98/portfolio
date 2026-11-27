@@ -4,33 +4,46 @@ export const projectStudies: Readonly<Record<string, StudyContent>> = {
   'ts-reactivity-engine': {
     lead: 'I built this zero-dependency TypeScript runtime to study how signals, computed values, and effects work beneath a framework. Four implementations develop dependency cleanup, lazy evaluation, batching, ownership, and cycle detection, with source code available for each stage.',
     scopeNote:
-      'This is an educational runtime with happy-path demos and limited automated verification. It does not establish production guarantees for scheduling or error recovery.',
+      'An experimental runtime with runnable examples. Scheduling, error recovery and nested disposal still need broader automated coverage.',
     sections: [
       {
         id: 'changing-dependencies',
-        label: 'Dependency graph',
-        title: 'Updating the dependency graph',
+        label: 'Dependencies',
+        title: 'Subscriptions must follow the current branch',
         paragraphs: [
-          'The repository starts from signals and effects, then develops the mechanisms needed to keep them useful. A signal stores a value; an effect reads values and reacts when they change. Those reads establish dependencies. The central difficulty is that the set of reads can change on the next execution: a conditional branch may stop consulting one signal and start consulting another.',
-          'The developer log addresses this with dependency cleanup before an effect reruns. Previous subscriptions are removed, then the current execution establishes the relationships it actually needs. This is the difference between a graph that reflects the current computation and a growing list of everything the computation has ever touched. The latter produces the zombie listeners called out in the README.',
+          'A reactive computation can read a different set of signals after a condition changes. Keeping every previous subscription causes obsolete branches to continue triggering work.',
+          'I gave each reactive node a set of sources and observers. Before reevaluation, cleanupNode removes its previous subscriptions; reads under activeContext then collect the dependencies used by the new execution. I chose to rebuild that set so inactive branches stop receiving updates.',
+          'Rebuilding dependencies adds bookkeeping to each evaluation. It makes dynamic branches inspectable, but cleanup and dependency collection must remain correct when user code throws.',
         ],
       },
       {
         id: 'consistent-updates',
         label: 'Scheduling',
-        title: 'Batching and lazy evaluation',
+        title: 'Separate invalidation, evaluation and effect scheduling',
         paragraphs: [
-          'Immediate notification becomes awkward when two derived values depend on the same upstream signal and a downstream effect reads both. The diamond-shaped dependency graph exposes an ordering problem: an effect can observe one updated branch alongside another branch that still contains an older value.',
-          'The documented progression introduces a global update queue and batch boundaries, then explores lazy push–pull evaluation and topological consistency. These ideas make different responsibilities explicit: writes invalidate work, reads establish which derived values are needed, and scheduling determines when observers run. Batching is useful because the visible unit of change can contain several writes rather than each individual assignment.',
+          'Immediate propagation through a diamond-shaped graph can expose partially updated derived values. Multiple writes belonging to one operation can also trigger repeated observations.',
+          'I introduced CLEAN, CHECK and DIRTY states and made computed values evaluate on demand. For grouped writes, I track batch nesting and collect pending effects in a Set, flushing them when the outermost batch finishes.',
+          'Batching reduces repeated effect runs, but makes execution order more complicated. Cached values and queued effects have to stay consistent when computations throw or trigger further writes.',
         ],
       },
       {
         id: 'runtime-boundaries',
         label: 'Lifecycle',
-        title: 'Effect ownership and cycle detection',
+        title: 'Detect feedback loops and dispose of subscriptions',
         paragraphs: [
-          'Ownership-based cleanup and execution-stack cycle detection extend the exercise beyond value propagation. Cleanup asks which effects belong to an operation and when that work should stop listening. Cycle detection asks what happens when reactive execution feeds back into itself. The README describes descriptive errors for infinite loops, making a failure inspectable instead of allowing unbounded recursion.',
-          'The source is organized as four stages: basic signal propagation, dependency cleanup, lazy computed values, and a complete experiment combining the mechanisms. That progression makes it possible to compare the bookkeeping and scheduling choices directly rather than infer them from a framework API.',
+          'A computation that reads and writes the same dependency can reenter itself. Long-lived subscriptions also need a way to stop reacting when the operation that created them ends.',
+          'I added an execution stack to detect reentry and throw a cycle error. Effects return a disposer, and createRoot establishes an ownership context with cleanup callbacks. I used separate examples to explore cycles, disposal and custom equality.',
+          'Nested ownership remains experimental. The root and effect cleanup paths need broader regression coverage before they can be relied on to dispose of every nested subscription.',
+        ],
+      },
+      {
+        id: 'equality',
+        label: 'Equality',
+        title: 'Choose when a value counts as changed',
+        paragraphs: [
+          'An array or object can be replaced by an equivalent value. Notifying every consumer would repeat work even when the application considers the value unchanged.',
+          'I made equality configurable for signals and computed values, using Object.is by default. I also added linkedSignal to explore a value that can be overridden locally and recomputed when its source changes.',
+          'Custom comparison adds work to each update. If it ignores a field that matters to a consumer, it can suppress a necessary notification; deep comparison is useful only when that cost and behavior fit the data.',
         ],
       },
     ],
@@ -55,64 +68,78 @@ export const projectStudies: Readonly<Record<string, StudyContent>> = {
         },
       ],
     },
-    decisions: [
-      {
-        title: 'Build without dependencies',
-        choice: 'Keep the mechanics visible in a standalone TypeScript experiment.',
-        tradeoff:
-          'The project teaches the runtime itself, while taking responsibility for behavior a mature library already handles.',
-      },
-      {
-        title: 'Rebuild subscriptions on execution',
-        choice: 'Remove previous dependencies before collecting the next set of reads.',
-        tradeoff:
-          'Each execution performs bookkeeping so obsolete branches stop receiving notifications.',
-      },
-      {
-        title: 'Coordinate propagation',
-        choice: 'Explore queued batching alongside lazy push–pull evaluation.',
-        tradeoff:
-          'A more involved scheduler must preserve understandable execution order and coherent reads.',
-      },
-      {
-        title: 'Prefer an inspectable progression',
-        choice: 'Present successive architectural stages with their limitations.',
-        tradeoff:
-          'Educational clarity takes priority over tuning and a production-support promise.',
-      },
-    ],
     references: [
       {
-        label: 'Public source and architectural progression',
-        url: 'https://github.com/vitNapastiuk98/ts-reactivity-engine',
+        label: 'Runtime implementation',
+        url: 'https://github.com/vitNapastiuk98/ts-reactivity-engine/blob/15d125f6a5c3828be8099e497b3daebcc69d0d0e/src/4-complete.ts',
       },
       {
-        label: 'Developer log and documented limitations',
-        url: 'https://github.com/vitNapastiuk98/ts-reactivity-engine/blob/main/Readme.md',
+        label: 'Executable cycle, disposal and equality examples',
+        url: 'https://github.com/vitNapastiuk98/ts-reactivity-engine/blob/15d125f6a5c3828be8099e497b3daebcc69d0d0e/examples/4-demo.ts',
+      },
+      {
+        label: 'MDN — Object.is equality semantics',
+        url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is',
+      },
+      {
+        label: 'TypeScript — generic contracts',
+        url: 'https://www.typescriptlang.org/docs/handbook/2/generics.html',
       },
     ],
   },
   'visual-kapital': {
-    lead: 'Visual Kapital is a personal asset-tracking application built with Kotlin Multiplatform and shipped on Android. I contributed across the application, including financial dashboards, external data integrations, subscriptions, and AI-assisted analysis.',
+    lead: 'Visual Kapital is a personal asset-tracking application built with Kotlin Multiplatform and shipped on Android. It combines financial dashboards, stored holdings, market data and subscriptions, with shared Kotlin code for caching, UI state and portfolio calculations.',
     scopeNote:
-      'This account covers my shareable contribution and Android delivery. The public video demonstrates the product; proprietary source, provider details, and unverified performance claims are excluded.',
+      'Released on Android. The repository also contains iOS source; portfolio calculations use approximations described below.',
     sections: [
       {
-        id: 'asset-dashboard',
-        label: 'Product',
-        title: 'A mobile view of personal assets',
+        id: 'shared-mobile-core',
+        label: 'Shared code',
+        title: 'Share Kotlin code and isolate platform setup',
         paragraphs: [
-          'The application brings personal asset information into financial dashboards. External financial data integrations supply information used by the product, while AI-assisted analysis provides an additional way to examine it. Subscription functionality is part of the application scope.',
-          'The video linked above shows the product experience. It provides a concrete reference for the application described here without exposing its internal implementation.',
+          'Portfolio data, presentation and subscription behavior should not diverge between platform implementations. Database builders and HTTP engines still depend on the target environment.',
+          'I worked within the shared Kotlin Multiplatform and Compose application, where commonMain holds reusable code and Koin connects repositories, Room, Ktor and ViewModels. Platform-specific database builders and HTTP engines stay in their respective source sets.',
+          'Database builders, HTTP engines and application entry points still need platform-specific setup. Shared code reduces duplication while leaving those integration details in the Android and iOS source sets.',
         ],
       },
       {
-        id: 'contribution-and-delivery',
-        label: 'Contribution and delivery',
-        title: 'Application development through Android delivery',
+        id: 'quote-cache',
+        label: 'Quote caching',
+        title: 'Cache quotes and refresh stale symbols',
         paragraphs: [
-          'My work covered the application modules and financial dashboard, including the integration, subscription, and analysis functionality used within the product.',
-          'The application was delivered on Android using a Kotlin Multiplatform foundation. The public demonstration is the release reference available for this case study.',
+          'A dashboard needs market prices alongside locally stored holdings. Fetching every quote on every read increases network dependence, while treating cached values as permanently current misrepresents freshness.',
+          'My integration work used FinancialRepository to coordinate remote prices and Room data. The batch path reuses fresh cached symbols, fetches stale or missing ones and stores the returned quotes with timestamps, reducing repeated requests for the dashboard.',
+          'The batch path uses a five-hour cutoff; the single-quote path accepts a same-day cache entry. Those different policies affect the age of prices shown in different views and need to be considered when interpreting a valuation.',
+        ],
+      },
+      {
+        id: 'portfolio-state',
+        label: 'Dashboard state',
+        title: 'Derive dashboard totals from holdings and quotes',
+        paragraphs: [
+          'Portfolio positions and external quotes have different lifecycles. Recomputing totals independently in each composable would scatter valuation rules and create inconsistent views.',
+          'For the financial dashboard, I worked with HomeViewModel to collect portfolio changes through Flow, load quotes and derive rows, totals and category distribution. HomeUiState carries the result into Compose; missing quotes fall back to the holding’s purchase price.',
+          'Falling back to purchase price keeps the holding visible when a quote is missing, but the resulting total is not a current market valuation. The distinction matters whenever the dashboard combines fresh prices with fallback values.',
+        ],
+      },
+      {
+        id: 'subscriptions',
+        label: 'Subscriptions',
+        title: 'Load offerings and restore premium access',
+        paragraphs: [
+          'Premium access depends on offerings, purchase outcomes and restored entitlements. A local button state cannot independently establish that a subscription exists.',
+          'I worked on the RevenueCat subscription integration, covering offerings, package selection, customer entitlements and purchase restoration. PremiumViewModel exposes loading, errors and premium state through MutableStateFlow and maps the selected offer back to its purchasable package.',
+          'The displayed purchase state has to follow provider callbacks and entitlement updates. Loading offerings, completing a purchase and restoring an existing subscription are separate flows with their own errors.',
+        ],
+      },
+      {
+        id: 'portfolio-analysis',
+        label: 'Portfolio analysis',
+        title: 'Calculate exposure and explain portfolio suggestions',
+        paragraphs: [
+          'Exposure and risk indicators combine holdings with profiles, quotes and historical prices. Keeping those calculations in one place makes their assumptions easier to follow.',
+          'My work included the premium dashboard and analysis features. The ViewModel fetches data with coroutines, aggregates exposure by sector, geography and asset class, and calculates concentration and risk indicators. The rebalancing suggestions in this implementation follow explicit rules over those results.',
+          'Volatility and diversification estimates use simplified formulas and fallback values. They provide a summary of the portfolio, with results that depend on the available price history and the assumptions in those calculations.',
         ],
       },
     ],
@@ -121,91 +148,158 @@ export const projectStudies: Readonly<Record<string, StudyContent>> = {
         label: 'Public product demonstration by Vitalii Napastiuk',
         url: 'https://www.youtube.com/watch?v=8PpHj_BgPuM',
       },
+      {
+        label: 'Financial repository — cache and remote-data coordination',
+        url: 'https://github.com/KenAli77/VisualKapital/blob/4f0f6f401d3437451b690ab4e263c77d167c16a9/composeApp/src/commonMain/kotlin/com/visualmoney/app/data/repository/FinancialRepository.kt',
+      },
+      {
+        label: 'Dashboard — observed holdings and valuation',
+        url: 'https://github.com/KenAli77/VisualKapital/blob/4f0f6f401d3437451b690ab4e263c77d167c16a9/composeApp/src/commonMain/kotlin/com/visualmoney/app/home/HomeViewModel.kt',
+      },
+      {
+        label: 'Premium implementation — subscriptions and calculations',
+        url: 'https://github.com/KenAli77/VisualKapital/blob/4f0f6f401d3437451b690ab4e263c77d167c16a9/composeApp/src/commonMain/kotlin/com/visualmoney/app/premium/PremiumViewModel.kt',
+      },
+      {
+        label: 'Kotlin — coroutine flows',
+        url: 'https://kotlinlang.org/docs/flow.html',
+      },
+      {
+        label: 'Android — Room with Kotlin Multiplatform',
+        url: 'https://developer.android.com/kotlin/multiplatform/room',
+      },
+      {
+        label: 'RevenueCat — restoring purchases',
+        url: 'https://www.revenuecat.com/docs/getting-started/restoring-purchases',
+      },
     ],
   },
   'task-around-website': {
     lead: 'TaskAround Website 2.0 is a Nuxt and Vue website for a local-services marketplace. My contribution covered service discovery and two separate onboarding journeys: posting a task and becoming a service provider, or Tasker.',
     scopeNote:
-      'The public repository documents an unpublished website. Automated tests are listed as future work; this case study describes the implementation without claiming production usage or verified journey completion.',
+      'An unpublished frontend prototype. Task and provider submissions are simulated; automated tests remain on the project roadmap.',
     sections: [
       {
         id: 'nuxt-structure',
-        label: 'Frontend architecture',
-        title: 'Route pages, reusable components, and shared logic',
+        label: 'Discovery routes',
+        title: 'Use routes for city, category and provider discovery',
         paragraphs: [
-          'The Nuxt 4 application uses Vue 3 and TypeScript. Route pages live separately from reusable components, including wizards, profiles, and layout elements. Composables hold shared logic and state, while models define TypeScript interfaces and Zod schemas.',
-          'Navigation middleware handles concerns such as city detection. Nuxt plugins initialize services such as Firebase, keeping service setup separate from individual page components. These boundaries make the discovery pages and onboarding flows parts of the same application without putting every responsibility into route templates.',
-        ],
-      },
-      {
-        id: 'localized-discovery',
-        label: 'Routes and localization',
-        title: 'Discover services by city, category, or provider',
-        paragraphs: [
-          'Dynamic routes organize the website around cities, service categories, and provider profiles. A visitor can enter at a local category page or an individual Tasker profile rather than starting from the homepage.',
-          'The application uses Nuxt internationalization with locale resources stored separately from page components. Language is therefore part of the routing and content structure, alongside the city and service context. The documented service configuration also includes Google Maps and Firebase.',
+          'A visitor may arrive at a city, category or individual provider rather than the homepage. If this context exists only in local component state, direct links cannot reproduce the same discovery view.',
+          'I organized discovery around Nuxt routes for cities, categories and provider profiles. Shared layouts and components provide the surrounding interface, with middleware supplying city context and separate locale resources holding translations.',
+          'The middleware currently recognizes one city and supplies a default. Adding cities requires extending that behavior and checking its interaction with localized routes.',
         ],
       },
       {
         id: 'task-creation',
-        label: 'Customer journey',
-        title: 'Describe a task through a guided flow',
+        label: 'Task creation',
+        title: 'Keep a task draft across form steps',
         paragraphs: [
-          'The task-creation wizard structures the information a customer provides when requesting local help. It is a dedicated journey from discovery into task submission, with its own steps and form inputs.',
-          'This flow uses the same component, composable, and model organization as the rest of the Nuxt application. Zod is included in the documented validation stack; complete end-to-end coverage remains future work in the repository.',
+          'Task details, location, schedule and contact information do not fit naturally into one short form. Splitting them across components can lose data when users move backwards.',
+          'I gave the task wizard one reactive NewTask draft and used a computed selector to choose the current step. KeepAlive preserves step instances, while next-step payloads update the shared draft. I added an isSubmitting guard to prevent repeated submissions within the active flow.',
+          'KeepAlive preserves step instances, so their local state must remain consistent with the parent draft. The submit handler is currently simulated; the implemented flow covers form progression and submission feedback.',
         ],
       },
       {
         id: 'tasker-onboarding',
-        label: 'Provider journey',
-        title: 'Give prospective Taskers a separate entry point',
+        label: 'Provider onboarding',
+        title: 'Give providers a separate onboarding flow',
         paragraphs: [
-          'Becoming a Tasker is a separate wizard for people who want to offer services. Its purpose differs from posting a task: it introduces a provider into the marketplace rather than collecting a customer request.',
-          'Keeping these journeys distinct allows their steps and guidance to reflect different user intentions while sharing the website layout, localization, and reusable interface components.',
+          'A customer describes a task; a provider supplies experience, motivation and service information. Forcing both journeys into the same form would produce conditional fields unrelated to one of those goals.',
+          'I built a separate six-step provider wizard around a typed PartnerApplication model. Each step supplies partial updates, while shared layout, translation and progress components avoid duplicating the surrounding interface.',
+          'Separate flows repeat some navigation code but keep their fields and types easier to understand. Shared layout and progress components provide reuse without coupling a customer request to a provider application.',
+        ],
+      },
+      {
+        id: 'integration-boundaries',
+        label: 'API integration',
+        title: 'Centralize public API access',
+        paragraphs: [
+          'Embedding remote endpoint construction and service setup in every discovery page would couple rendering to environment configuration and repeat request code.',
+          'I kept public API calls in usePublicApi, using runtime configuration to construct endpoints and useFetch to load listings and tasks. Client plugins handle browser-specific service setup, leaving pages focused on rendering and interaction.',
+          'Runtime configuration keeps deployment details out of page components. Connecting the mocked wizard submissions remains separate work from these public listing and task-fetching helpers.',
         ],
       },
     ],
     references: [
       {
-        label: 'Public Nuxt application source',
-        url: 'https://github.com/algonova-io/taskaround_website2.0',
+        label: 'Task wizard — shared draft and simulated submission',
+        url: 'https://github.com/algonova-io/taskaround_website2.0/blob/2c3363f64d228bc0053fd597b041244ece1b8d03/app/components/taskWizard/index.vue',
       },
       {
-        label: 'Application structure, integrations, and setup',
-        url: 'https://github.com/algonova-io/taskaround_website2.0/blob/main/README.md',
+        label: 'Provider wizard — typed step updates',
+        url: 'https://github.com/algonova-io/taskaround_website2.0/blob/2c3363f64d228bc0053fd597b041244ece1b8d03/app/components/becomeTaskerWizard/index.vue',
+      },
+      {
+        label: 'City middleware — current routing scope',
+        url: 'https://github.com/algonova-io/taskaround_website2.0/blob/2c3363f64d228bc0053fd597b041244ece1b8d03/app/middleware/city.global.ts',
+      },
+      {
+        label: 'Vue — KeepAlive behavior',
+        url: 'https://vuejs.org/guide/built-ins/keep-alive.html',
+      },
+      {
+        label: 'Nuxt — routing',
+        url: 'https://nuxt.com/docs/4.x/getting-started/routing',
+      },
+      {
+        label: 'Nuxt — useFetch',
+        url: 'https://nuxt.com/docs/4.x/api/composables/use-fetch',
       },
     ],
   },
   'white-label-restaurant': {
-    lead: 'I developed an Angular customer website and administration dashboard with an NestJS TypeScript API and MongoDB persistence. The platform combines configurable restaurant branding with menu, event, and reservation management in one repository.',
+    lead: 'Restaurant operators use this platform to manage branding, menus, events and reservations. The Angular 22 website and administration dashboard share a NestJS API and MongoDB database. The implementation covers draft editing, reactive configuration and restaurant-specific access checks.',
     scopeNote:
-      'This account describes the public implementation. A production deployment, multi-tenant isolation, and reservation concurrency guarantees are outside the evidence available in the repository.',
+      'The public repository includes implementation and regression tests. Production deployment and concurrent reservation handling are outside this case study.',
     sections: [
       {
         id: 'restaurant-configuration',
-        label: 'White-label configuration',
-        title: 'Restaurant identity as application data',
+        label: 'Configuration',
+        title: 'Keep the last valid configuration during a refresh',
         paragraphs: [
-          'The white-label configuration covers the restaurant logo, theme, social links, and About Us content. These settings customize the public website while the underlying menu, event, and reservation features remain part of a shared application.',
-          'The backend exposes restaurant configuration through a dedicated resource controller. This gives branding and descriptive content an explicit place in the API instead of treating each restaurant identity as a separate frontend implementation.',
+          'A failed configuration refresh should not erase the restaurant identity already displayed. A settings form also should not publish changes before the server accepts them.',
+          'I used httpResource to load configuration and linkedSignal to retain the last valid value during a refresh. I update shared configuration only after a save succeeds, so an unaccepted edit does not change the public website.',
+          'The page may show older configuration while a request is pending or has failed. Loading and error state remain available separately. Regression tests cover first-load failures, retries and failed saves while checking that the existing palette is retained.',
         ],
       },
       {
-        id: 'public-and-admin',
-        label: 'Angular application',
-        title: 'Public presentation and administration',
+        id: 'typed-editing',
+        label: 'Draft editing',
+        title: 'Edit a draft and publish it only on Save',
         paragraphs: [
-          'The Angular 19 client contains the customer-facing website and an administration dashboard. Visitors browse restaurant information, menus, and events and can request table reservations. Administrators manage the content and reservations behind those pages.',
-          'Menu management includes categories, items, and specialties; event management supports creating and publishing restaurant events. The frontend uses RxJS for state and HTTP interactions, with SCSS styling and localization support.',
+          'An editor bound directly to shared content can mutate the public page before Save, making Cancel unreliable. Generic content methods can also accept a payload for the wrong section if their types are too broad.',
+          'I kept editor changes in a separate draft and added tests confirming that Cancel leaves the original content unchanged. I typed saveSection with a section key and RestaurantContent[K], so the selected section determines the accepted payload.',
+          'The generic method catches mismatched section payloads in TypeScript. Server validation checks incoming HTTP data, while draft isolation lets users cancel an edit without changing the shared page state.',
+        ],
+      },
+      {
+        id: 'branding-contrast',
+        label: 'Color contrast',
+        title: 'Choose readable text for configurable brand colors',
+        paragraphs: [
+          'A restaurant can choose a light or dark brand color. A fixed foreground can become unreadable when the background changes.',
+          'I used a reactive effect to apply accepted colors as CSS custom properties. To choose readable foregrounds, I linearize the RGB values, calculate relative luminance and compare black and white contrast ratios for primary and button fills.',
+          'The calculation covers text on primary and button fills. Other surfaces, focus indicators and validation messages still need to be checked as part of the complete theme.',
         ],
       },
       {
         id: 'api-and-persistence',
-        label: 'NestJS backend',
-        title: 'Resource controllers and MongoDB persistence',
+        label: 'Authorization',
+        title: 'Check restaurant access on the server',
         paragraphs: [
-          'The monorepo separates the Angular client from a Node.js, NestJS, and TypeScript server. Class-based resource controllers organize operations for restaurant configuration, authentication, menus, categories, reservations, events, and users.',
-          'The backend uses Mongoose for MongoDB persistence and includes JWT-based administrator authentication with bcryptjs for password hashing. This separates browser interactions, API operations, and stored restaurant data into explicit implementation boundaries.',
+          'An authenticated user should not gain access to a different restaurant merely by changing a client-side identifier. A configurable website needs an authorization boundary as well as a theme.',
+          'I resolved restaurant configuration from the request host and checked the authenticated user against that restaurant on the server. The authorization function verifies the JWT and user record; the client interceptor adds bearer credentials only to /api/ requests and handles expired sessions.',
+          'Host configuration is part of this authorization path, and protected endpoints need to apply the same checks. Client route guards control navigation; the server decides whether the user can access the restaurant’s data.',
+        ],
+      },
+      {
+        id: 'reservation-state',
+        label: 'Reservations',
+        title: 'Confirm deletion before changing the reservation list',
+        paragraphs: [
+          'Removing a reservation from the screen before knowing the result can make the administrator believe an operation succeeded when the API rejected it.',
+          'I used httpResource for bookings and messages and derived their loading and error state in ReservationsStore. I remove a reservation from the local list only after the delete request succeeds, avoiding an optimistic change that would need rollback.',
+          'The list waits for the server response, avoiding an optimistic update that would need to be reversed on failure. Other administrators’ views still need a refresh to reflect the change.',
         ],
       },
     ],
@@ -218,7 +312,8 @@ export const projectStudies: Readonly<Record<string, StudyContent>> = {
         },
         {
           title: 'Resource API',
-          detail: 'NestJS TypeScript controllers expose the corresponding resource operations.',
+          detail:
+            'The NestJS API delegates requests to server-side resource handling and authorization.',
         },
         {
           title: 'Persistence',
@@ -233,12 +328,28 @@ export const projectStudies: Readonly<Record<string, StudyContent>> = {
     },
     references: [
       {
-        label: 'Public full-stack project source',
-        url: 'https://github.com/vitNapastiuk98/whitelabelRestaurant',
+        label: 'Configuration service — reactive state and typed updates',
+        url: 'https://github.com/vitNapastiuk98/whitelabelRestaurant/blob/58ca6e18683c3bfac56663663054481a3a15b837/client/src/app/features/whitelabel/data-access/whitelabel.service.ts',
       },
       {
-        label: 'Restaurant features, API resources, and setup',
-        url: 'https://github.com/vitNapastiuk98/whitelabelRestaurant/blob/master/README.md',
+        label: 'Configuration tests — retries, failed saves and contrast',
+        url: 'https://github.com/vitNapastiuk98/whitelabelRestaurant/blob/58ca6e18683c3bfac56663663054481a3a15b837/client/src/app/features/whitelabel/data-access/whitelabel.service.spec.ts',
+      },
+      {
+        label: 'Editor tests — canceled drafts preserve original data',
+        url: 'https://github.com/vitNapastiuk98/whitelabelRestaurant/blob/58ca6e18683c3bfac56663663054481a3a15b837/client/src/app/features/restaurant/ui/editors/editors-signal-forms.spec.ts',
+      },
+      {
+        label: 'Server authentication — host and user restaurant checks',
+        url: 'https://github.com/vitNapastiuk98/whitelabelRestaurant/blob/58ca6e18683c3bfac56663663054481a3a15b837/server/src/lib/auth.ts',
+      },
+      {
+        label: 'Angular — reactive HTTP resources',
+        url: 'https://angular.dev/guide/http/http-resource',
+      },
+      {
+        label: 'W3C — understanding minimum contrast',
+        url: 'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html',
       },
     ],
   },

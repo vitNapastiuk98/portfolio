@@ -24,7 +24,7 @@
         ]
       },
       {
-        "source": "@(sitemap.xml|rss.xml|robots.txt)",
+        "source": "@(sitemap.xml|rss.xml|robots.txt|llms.txt)",
         "headers": [
           {
             "key": "Cache-Control",

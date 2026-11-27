@@ -38,7 +38,11 @@ import type { StudyContent } from '../models/study.models';
       <div class="study-opening">
         <p class="study-lead">{{ study().lead }}</p>
         @if (!articleMode() && study().scopeNote) {
-          <p class="study-scope-note">{{ study().scopeNote }}</p>
+          @if (study().scopeNote) {
+            @if (study().scopeNote) {
+              <p class="study-scope-note">{{ study().scopeNote }}</p>
+            }
+          }
         }
       </div>
       @for (section of study().sections; track section.id; let index = $index) {

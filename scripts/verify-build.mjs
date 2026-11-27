@@ -15,6 +15,12 @@ const sitemap = await fs.readFile(path.join(root, 'public/sitemap.xml'), 'utf8')
 const projectSlugs = [...sitemap.matchAll(/<loc>[^<]+\/work\/([^<]+)<\/loc>/g)].map(
   (match) => match[1],
 );
+const publicFiles = await fs.readdir(output);
+assert.ok(
+  !publicFiles.some((name) => /^[0-9]{2}_.*\.md$/.test(name)),
+  'Private project source notes are excluded from distribution',
+);
+assert.ok(!publicFiles.includes('AGENTS.md'), 'Agent instructions are excluded from distribution');
 const expected = [
   'engineering/index.html',
   'projects/index.html',
@@ -24,6 +30,10 @@ const expected = [
   'case-studies/workflow-architecture/index.html',
   'case-studies/ai-product-engineering/index.html',
   'case-studies/computer-vision/index.html',
+  'case-studies/intermediary-service-application/index.html',
+  'case-studies/connected-device-management/index.html',
+  'case-studies/device-workflow-builder/index.html',
+  'case-studies/restaurant-platform/index.html',
   'engineering/web-performance/index.html',
   'engineering/accessibility/index.html',
   'engineering/angular-architectures/index.html',
@@ -46,6 +56,7 @@ const expected = [
   'contact/index.html',
   'sitemap.xml',
   'rss.xml',
+  'llms.txt',
   'robots.txt',
   'og-default.png',
 ];
@@ -57,6 +68,42 @@ for (const relative of expected) {
   await fs.access(path.join(output, relative)).catch(() => {
     throw new Error(`Missing expected build output: ${relative}`);
   });
+}
+
+const feed = new JSDOM(await fs.readFile(path.join(output, 'rss.xml'), 'utf8'), {
+  contentType: 'text/xml',
+});
+const channel = feed.window.document.querySelector('channel');
+assert.ok(channel, 'RSS channel exists');
+assert.equal(
+  channel.querySelectorAll('item').length,
+  slugs.length,
+  'RSS includes published articles',
+);
+const origin = new URL(channel.querySelector('link').textContent).origin;
+assert.equal(
+  channel.getElementsByTagNameNS('http://www.w3.org/2005/Atom', 'link')[0]?.getAttribute('href'),
+  `${origin}/rss.xml`,
+  'RSS self-link uses the canonical origin',
+);
+for (const item of channel.querySelectorAll('item')) {
+  const article = new URL(item.querySelector('link').textContent);
+  assert.equal(article.origin, origin);
+  assert.ok(slugs.includes(article.pathname.replace('/blog/', '')));
+  assert.equal(item.querySelector('guid').textContent, article.href);
+  assert.ok(Number.isFinite(Date.parse(item.querySelector('pubDate').textContent)));
+}
+feed.window.close();
+
+const aiOverview = await fs.readFile(path.join(output, 'llms.txt'), 'utf8');
+assert.ok(aiOverview.startsWith('# Vitalii Napastiuk'));
+for (const [, href] of aiOverview.matchAll(/\]\((https?:\/\/[^)]+)\)/g)) {
+  const target = new URL(href);
+  assert.equal(target.origin, origin, 'AI overview links use the canonical origin');
+  const file = path.extname(target.pathname)
+    ? target.pathname.slice(1)
+    : path.join(target.pathname.slice(1), 'index.html');
+  await fs.access(path.join(output, file));
 }
 
 for (const slug of slugs) {
@@ -109,17 +156,27 @@ for (const url of urls) {
   if (url.pathname.startsWith('/case-studies/')) {
     assert.ok(document.getElementById('professional-study-schema'));
     assert.ok(
-      document.querySelectorAll('app-study-diagram svg').length > 0,
-      `${url}: architecture diagram`,
+      document.querySelectorAll('.study-section').length >= 5,
+      `${url}: product and technical narrative`,
     );
     assert.ok(
-      document.querySelectorAll('.study-code').length > 0,
-      `${url}: implementation examples`,
+      document.querySelectorAll('.study-references a').length >= 3,
+      `${url}: technical references`,
     );
     assert.ok(
-      document.querySelectorAll('.study-section').length >= 9,
-      `${url}: substantial professional narrative`,
+      !/INPS|Sirio|HeyVista|Brochesia|Minsait|Indra|CSI Works|Clover|Patronati/i.test(
+        document.querySelector('article').textContent,
+      ),
+      `${url}: anonymous professional narrative`,
     );
+    for (const image of document.querySelectorAll('.professional-study__image img')) {
+      assert.ok(image.alt.trim(), `${url}: descriptive image alternative`);
+      assert.ok(
+        document.querySelector('.professional-study__image figcaption').textContent.trim(),
+        `${url}: product view has a descriptive caption`,
+      );
+      await fs.access(path.join(output, image.getAttribute('src')));
+    }
   }
   if (url.pathname.startsWith('/work/') || url.pathname.startsWith('/engineering/')) {
     assert.ok(document.querySelectorAll('.study-section').length >= 3, `${url}: project narrative`);

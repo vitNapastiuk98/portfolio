@@ -74,13 +74,19 @@ describe('project studies', () => {
     expect(JSON.stringify(projectStudies)).not.toMatch(/glitch-free/i);
   });
 
-  it('links inspectable projects to specific public GitHub sources', () => {
-    for (const slug of ['ts-reactivity-engine', 'task-around-website', 'white-label-restaurant']) {
-      for (const reference of projectStudies[slug].references) {
-        const url = new URL(reference.url);
-        expect(url.hostname).toBe('github.com');
-        expect(url.pathname.split('/').filter(Boolean).length).toBeGreaterThanOrEqual(2);
-      }
+  it('links each project to pinned implementation evidence and technical documentation', () => {
+    for (const study of Object.values(projectStudies)) {
+      const sources = study.references.filter(
+        (reference) => new URL(reference.url).hostname === 'github.com',
+      );
+      expect(sources.length).toBeGreaterThan(0);
+      expect(sources.every((reference) => /\/blob\/[a-f0-9]{40}\//.test(reference.url))).toBe(true);
+      expect(
+        study.references.some(
+          (reference) =>
+            !['github.com', 'www.youtube.com'].includes(new URL(reference.url).hostname),
+        ),
+      ).toBe(true);
     }
   });
 

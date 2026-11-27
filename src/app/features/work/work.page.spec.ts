@@ -96,7 +96,9 @@ describe('WorkPage', () => {
       'TypeScript Reactivity Engine',
     );
     expect(root.querySelector('.project-study')).toBeTruthy();
-    expect(root.querySelector('.project-study__scope a[target="_blank"]')).toBeFalsy();
+    expect(
+      root.querySelector('.project-study__scope a[target="_blank"]')?.getAttribute('href'),
+    ).toBe('https://github.com/KenAli77/VisualKapital');
     const demo = root.querySelector<HTMLAnchorElement>('.study-demo');
     expect(demo?.getAttribute('href')).toBe('https://www.youtube.com/watch?v=8PpHj_BgPuM');
     expect(demo?.textContent).toContain('Watch the product demo');

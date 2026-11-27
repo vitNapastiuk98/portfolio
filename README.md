@@ -128,3 +128,7 @@ Connect it in Firebase Console → Hosting → Add custom domain. After DNS veri
 ## CV
 
 No CV link is exposed because no verified CV file was supplied. When one is available, place the real PDF in `public/`, add the link, and verify its contents before publishing.
+
+## AI overview and RSS
+
+`content/site-overview.md` is the editable source for `/llms.txt`. The content generator resolves its links against `SITE_URL` and adds published article links. `/rss.xml` includes only dated, published blog articles, with a canonical self-link. Both files are generated during the build; do not edit the public outputs by hand. Their discovery links are in the document head. The AI overview is a reading aid, not a guarantee of inclusion in search-engine AI summaries.

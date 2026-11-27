@@ -32,7 +32,8 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["[0-9][0-9]_*.md", "AGENTS.md", "README.md"]
               },
               {
                 "glob": "manrope-latin-wght-normal.woff2",
