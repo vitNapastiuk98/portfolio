@@ -139,7 +139,7 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     category: 'AI Engineering',
     featured: true,
     summary:
-      "Built the frontend for HeyVista.ai, an AI agent platform for retail. Explaining why this is actual AI engineering: the AI doesn't just chat, it searches real inventory (RAG), generates rich UI instead of text (Generative UI), and proposes business actions that require human confirmation (Action Boundaries).",
+      "Built the frontend for an AI agent platform for retail. Explaining why this is actual AI engineering: the AI doesn't just chat, it searches real inventory (RAG), generates rich UI instead of text (Generative UI), and proposes business actions that require human confirmation (Action Boundaries).",
     technologies: [
       'Angular',
       'TypeScript',
@@ -150,7 +150,7 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     ],
     contexts: [
       'E-commerce businesses needing AI assistants for their websites',
-      '15 Clover POS integrations and third-party Shopify stores',
+      '15 POS integrations and third-party Shopify stores',
     ],
     previewFlow: [
       'AI searches real database (RAG)',
@@ -185,8 +185,8 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'The distribution problem',
         title: 'Packaging it as a Web Component',
         paragraphs: [
-          "We needed to drop this AI assistant into 15 different Clover POS integrations and third-party Shopify stores. These sites don't use Angular. They don't share our CSS. If I just gave them an Angular app, it would break their site's styling, and their global CSS would break our UI.",
-          'I solved this by packaging the entire assistant as a Web Component using Angular Elements and Shadow DOM. Shadow DOM creates a CSS firewall—our styles can\'t leak out, and their styles can\'t break our UI. Integration effort dropped by 90%. Instead of a complex Angular integration, third-party sites just add a `<script>` tag and a custom HTML element like `<heyvista-assistant api-key="..."></heyvista-assistant>`. It just works, completely isolated from the host site.',
+          "We needed to drop this AI assistant into 15 different POS integrations and third-party Shopify stores. These sites don't use Angular. They don't share our CSS. If I just gave them an Angular app, it would break their site's styling, and their global CSS would break our UI.",
+          'I solved this by packaging the entire assistant as a Web Component using Angular Elements and Shadow DOM. Shadow DOM creates a CSS firewall—our styles can\'t leak out, and their styles can\'t break our UI. Integration effort dropped by 90%. Instead of a complex Angular integration, third-party sites just add a `<script>` tag and a custom HTML element like `<ai-assistant api-key="..."></ai-assistant>`. It just works, completely isolated from the host site.',
         ],
       },
     ],
@@ -216,8 +216,8 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     ],
     image: {
       src: '/images/work/products/assistant-catalogue.png',
-      alt: 'The HeyVista AI product catalogue showing available business assistants',
-      caption: 'HeyVista AI agent catalogue',
+      alt: 'The AI product catalogue showing available business assistants',
+      caption: 'AI agent catalogue',
       width: 1080,
       height: 570,
     },
@@ -228,7 +228,7 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     category: 'Design Systems & Architecture',
     featured: true,
     summary:
-      'Built "Sirio", the official component library for INPS (Italian National Institute for Social Security). It\'s used across 400+ government projects. The hardest part wasn\'t building the components - it was solving the HTTP interceptor nightmare and making Web Components play nice with Angular.',
+      "Built the official component library for a national social security institute. It's used across 400+ government projects. The hardest part wasn't building the components - it was solving the HTTP interceptor nightmare and making Web Components play nice with Angular.",
     technologies: ['Lit', 'Web Components', 'Angular', 'TypeScript', 'HttpBackend', 'WCAG 2.1 AA'],
     contexts: [
       'Italian government agencies needing consistent, accessible UI',
@@ -239,7 +239,7 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
       'Web Components + Angular wrappers',
       'HTTP interceptor bypass',
     ],
-    lead: 'Government websites are a mess. Every agency builds their own buttons, their own dropdowns, and half of them fail basic accessibility audits. I was part of the team that built "Sirio", the official component library for INPS. It\'s now used across 400+ government projects, forcing WCAG 2.1 AA compliance by default.',
+    lead: "Government websites are a mess. Every agency builds their own buttons, their own dropdowns, and half of them fail basic accessibility audits. I was part of the team that built the official component library for a national social security institute. It's now used across 400+ government projects, forcing WCAG 2.1 AA compliance by default.",
     scopeNote: '',
     sections: [
       {
@@ -247,8 +247,8 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'Why this matters',
         title: 'Forcing accessibility across 400+ projects',
         paragraphs: [
-          "When you build a component library for government use, accessibility isn't a nice-to-have - it's the law. Italy has strict WCAG 2.1 AA requirements for public services. Before Sirio, every team was building their own dropdowns and dialogs, and most of them were completely unusable with a keyboard or screen reader.",
-          "The whole point of Sirio is that if you use our components, you get accessibility for free. Every dialog, every autocomplete, every dropdown is keyboard-navigable and screen-reader-friendly out of the box. When 400+ projects use your library, that's 400+ projects that are now accessible by default. That's the real impact.",
+          "When you build a component library for government use, accessibility isn't a nice-to-have - it's the law. Italy has strict WCAG 2.1 AA requirements for public services. Before the library, every team was building their own dropdowns and dialogs, and most of them were completely unusable with a keyboard or screen reader.",
+          "The whole point of the library is that if you use our components, you get accessibility for free. Every dialog, every autocomplete, every dropdown is keyboard-navigable and screen-reader-friendly out of the box. When 400+ projects use your library, that's 400+ projects that are now accessible by default. That's the real impact.",
         ],
       },
       {
@@ -298,26 +298,26 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     ],
     image: {
       src: '/images/work/products/design-system.png',
-      alt: 'Sirio design system illustration',
-      caption: 'Sirio design system',
+      alt: 'Design system illustration',
+      caption: 'Design system',
       width: 2880,
       height: 691,
     },
   },
   {
     slug: 'angular-enterprise-architecture',
-    title: 'INPS Personal Portal Serving Millions of Users',
+    title: 'Personal Portal Serving Millions of Users',
     category: 'Enterprise Architecture',
     featured: false,
     summary:
-      'Rebuilt the INPS personal portal from the ground up. It serves millions of Italian citizens daily, aggregating pension records, notifications, and multiple public services. The hard part: integrating 15+ different backend services while keeping Lighthouse at 95+ and accessibility at 100.',
+      'Rebuilt the personal portal from the ground up. It serves millions of Italian citizens daily, aggregating pension records, notifications, and multiple public services. The hard part: integrating 15+ different backend services while keeping Lighthouse at 95+ and accessibility at 100.',
     technologies: ['Angular', 'TypeScript', 'Router', 'Web Components', 'OnPush', 'Generics'],
     contexts: [
       'Italian citizens accessing their public service accounts',
       'Millions of daily users, 15+ integrated backend services',
     ],
     previewFlow: ['Unified portal shell', 'Permission-aware navigation', 'Service-specific views'],
-    lead: 'INPS (Italian National Institute for Social Security) needed a single portal where citizens could access all their public services: pension records, healthcare benefits, unemployment claims, etc. The problem? Each service had its own backend, its own data model, and its own team. I had to build a frontend that could integrate all of them without becoming a unmaintainable mess.',
+    lead: 'A national social security institute needed a single portal where citizens could access all their public services: pension records, healthcare benefits, unemployment claims, etc. The problem? Each service had its own backend, its own data model, and its own team. I had to build a frontend that could integrate all of them without becoming a unmaintainable mess.',
     scopeNote: '',
     sections: [
       {
@@ -325,7 +325,7 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'The problem',
         title: '15 services, 1 portal, millions of users',
         paragraphs: [
-          'Before the rebuild, citizens had to visit 15 different websites to access different public services. Each one had different login flows, different UIs, different everything. INPS wanted a single "personal area" where you could see everything: your pension contributions, upcoming appointments, notifications, available benefits.',
+          'Before the rebuild, citizens had to visit 15 different websites to access different public services. Each one had different login flows, different UIs, different everything. The institute wanted a single "personal area" where you could see everything: your pension contributions, upcoming appointments, notifications, available benefits.',
           'The technical nightmare: each of those 15 services had its own backend API, its own data format, its own permission model. Some were REST, some were SOAP, some were GraphQL. Some required different auth tokens. My frontend had to talk to all of them, normalize the data, handle permissions correctly, and still load in under 2 seconds for millions of daily users.',
         ],
       },
@@ -343,7 +343,7 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
         label: 'The performance challenge',
         title: 'Lighthouse 95+ with millions of users',
         paragraphs: [
-          'INPS has strict performance requirements: Lighthouse score must be 95+, and accessibility must be 100 (WCAG 2.1 AA). With millions of daily users, even a 100ms delay adds up to real costs.',
+          'The institute has strict performance requirements: Lighthouse score must be 95+, and accessibility must be 100 (WCAG 2.1 AA). With millions of daily users, even a 100ms delay adds up to real costs.',
           "I used OnPush change detection everywhere. This tells Angular to only re-render a component when its inputs change, not on every event. It's a huge performance win, but it means you have to be very careful about immutability. Every service response had to be cloned into a new object, not mutated in place. I wrote a lot of custom RxJS operators to handle this.",
           'I also implemented "route-based preloading": when the user hovers over a navigation link, we start loading that module in the background. By the time they click, it\'s already loaded. This made navigation feel instant.',
         ],
@@ -385,8 +385,8 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
     ],
     image: {
       src: '/images/work/products/personal-portal.jpg',
-      alt: 'INPS personal portal interface',
-      caption: 'INPS personal portal',
+      alt: 'Personal portal interface',
+      caption: 'Personal portal',
       width: 1056,
       height: 659,
     },

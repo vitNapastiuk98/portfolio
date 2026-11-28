@@ -3,9 +3,12 @@ import { additionalProfessionalPreviews, professionalPreviews } from './professi
 import { projects } from './projects.data';
 
 describe('professional study registry', () => {
-  it('contains ten source-grounded project studies', () => {
+  it('contains ten anonymous, source-grounded project studies', () => {
     expect(professionalStudies).toHaveLength(10);
     expect(new Set(professionalStudies.map((study) => study.slug)).size).toBe(10);
+    expect(JSON.stringify(professionalStudies)).not.toMatch(
+      /INPS|Sirio|HeyVista|Brochesia|Minsait|Indra|CSI Works|Clover|Patronati|Welfare in Cloud/i,
+    );
     for (const study of professionalStudies) {
       expect(study.references.length).toBeGreaterThanOrEqual(2);
       expect(
