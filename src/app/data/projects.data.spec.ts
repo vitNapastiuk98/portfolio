@@ -30,7 +30,7 @@ describe('project publication controls', () => {
       'https://github.com/algonova-io/taskaround_website2.0',
     );
     expect(publicProjects.find(({ slug }) => slug === 'task-around-website')?.summary).toContain(
-      'unpublished',
+      'Two-sided marketplace',
     );
     expect(publicProjects.some(({ slug }) => slug === 'task-around')).toBe(false);
     expect(publicProjects.some(({ slug }) => slug === 'logistics-form-migration')).toBe(false);

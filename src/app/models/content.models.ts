@@ -32,6 +32,7 @@ export interface Project {
   readonly featured?: boolean;
   readonly technologies?: readonly string[];
   readonly details?: readonly string[];
+  readonly relatedCaseStudies?: readonly { label: string; path: string }[];
 }
 
 export interface TableOfContentsItem {

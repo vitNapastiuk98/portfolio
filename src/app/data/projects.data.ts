@@ -6,6 +6,57 @@ import type { Project } from '../models/content.models';
  */
 export const projects: readonly Project[] = [
   {
+    slug: 'interviewforge',
+    title: 'InterviewForge',
+    category: 'Developer Tools / Interview Preparation',
+    organization: 'Independent',
+    featured: false,
+    summary:
+      'Local-first interview preparation app for frontend engineers. AI-powered question generation, coding practice in sandboxed environments, system design with Mermaid diagrams, mock interviews, and cover letter generation that learns from your successful applications - all running locally with Ollama, no cloud required.',
+    contributions: [
+      'Local AI integration with Ollama for question generation, code review, and cover letter writing',
+      'Sandboxed code execution in browser workers and iframes for security',
+      'Spaced repetition review system with mastery tracking',
+      'Mock interview generator with configurable duration and difficulty',
+      'Cover letter generation that learns from your successful applications',
+      'Job application management with feedback tracking',
+      'PDF parsing for CV analysis and situational question generation',
+    ],
+    publicationStatus: 'public-summary-only',
+    ownership: 'independent',
+    url: 'https://github.com/vitNapastiuk98/interviewForge',
+    technologies: [
+      'React 19',
+      'TypeScript',
+      'NestJS',
+      'TypeORM',
+      'SQLite',
+      'CodeMirror 6',
+      'Ollama',
+      'Vite',
+      'Zod',
+      'Mermaid',
+    ],
+    relatedCaseStudies: [
+      {
+        label: 'AI Agents for Retail and E-commerce',
+        path: '/case-studies/ai-product-engineering',
+      },
+      {
+        label: 'Video Consultation Platform for Public Services',
+        path: '/case-studies/real-time-systems',
+      },
+    ],
+    details: [
+      'Built InterviewForge because I was tired of cloud-based interview prep tools that require API keys, store your code on their servers, and charge monthly fees. This runs entirely on your machine: React 19 frontend, NestJS backend with TypeORM and SQLite, and Ollama for local LLM inference.',
+      'The app generates interview questions using local AI models (Qwen, Llama, etc.), then evaluates your answers with rubric-based feedback. For coding practice, you write JavaScript/DOM/React code in CodeMirror, execute it in a sandboxed browser worker with a 3-second timeout, and get AI-generated code reviews with line-by-line comments.',
+      "The cover letter feature is what makes it special: when you apply for jobs, you track which applications were successful. The AI learns from your winning cover letters and uses them as examples when generating new ones. It's like having a career coach that remembers what worked for you.",
+      'Security was a major concern: code execution happens in isolated browser workers and sandboxed iframes. The backend binds to localhost only, never exposes Ollama directly to the browser, and all data stays in ~/.interviewforge. No telemetry, no cloud, no accounts.',
+      'Technical stack: React 19 with Vite for frontend, NestJS 12 backend with TypeORM and better-sqlite3 for persistence, CodeMirror 6 for code editing, Zod for runtime validation, DOMPurify for XSS prevention, and pdfjs-dist for CV parsing. Testing with Vitest (unit/integration) and Playwright (e2e).',
+      "The app demonstrates full-stack TypeScript development, local AI integration, secure code execution patterns, and privacy-first architecture. It's a tool I built for myself and now use daily for interview prep.",
+    ],
+  },
+  {
     slug: 'ts-reactivity-engine',
     title: 'TypeScript Reactivity Engine',
     category: 'Runtime Architecture / TypeScript',
@@ -24,6 +75,16 @@ export const projects: readonly Project[] = [
     ownership: 'independent',
     url: 'https://github.com/vitNapastiuk98/ts-reactivity-engine',
     technologies: ['TypeScript', 'Signals', 'Computed values', 'Effects', 'Linked signals'],
+    relatedCaseStudies: [
+      {
+        label: 'Video Consultation Platform for Public Services',
+        path: '/case-studies/real-time-systems',
+      },
+      {
+        label: 'AI Agents for Retail and E-commerce',
+        path: '/case-studies/ai-product-engineering',
+      },
+    ],
     details: [
       'Built to understand framework internals by implementing fine-grained reactivity from scratch. No framework dependencies — demonstrates what happens underneath Angular Signals, Vue Refs, and Solid primitives.',
       'Implementation: signals track consumers, computed values cache results until dependencies change, effects run when tracked values update. Batching groups multiple writes into single updates. Push-pull architecture marks dependents as dirty but evaluates only when read.',
@@ -51,6 +112,16 @@ export const projects: readonly Project[] = [
     publicationStatus: 'public-summary-only',
     ownership: 'hackathon',
     technologies: ['Kotlin Multiplatform', 'Compose', 'Room', 'Ktor', 'RevenueCat'],
+    relatedCaseStudies: [
+      {
+        label: 'Video Consultation Platform for Public Services',
+        path: '/case-studies/real-time-systems',
+      },
+      {
+        label: 'AR Remote Assistance for Field Technicians',
+        path: '/case-studies/computer-vision',
+      },
+    ],
     details: [
       'Mobile app for tracking personal assets: stocks, crypto, real estate, bank accounts. Users see consolidated financial position across all holdings in a single dashboard.',
       'Technical implementation: Kotlin Multiplatform codebase with Compose UI. Room database provides offline-first data access with local persistence. Ktor handles API calls to external financial data providers for real-time market data.',
@@ -76,11 +147,17 @@ export const projects: readonly Project[] = [
     ownership: 'independent',
     url: 'https://github.com/algonova-io/taskaround_website2.0',
     technologies: ['Vue 3', 'Nuxt 4', 'TypeScript', 'Internationalization'],
+    relatedCaseStudies: [
+      {
+        label: 'Grant and benefit application platform',
+        path: '/case-studies/workflow-architecture',
+      },
+    ],
     details: [
-      'Two-sided marketplace platform: customers post tasks, service providers (taskers) respond with quotes. Distinct user journeys for each side with separate registration flows and dashboards.',
-      'Key features: step-by-step task creation with form validation and conditional logic (e.g., showing additional fields based on task category), tasker registration with profile management, service discovery by city and category with filtering.',
-      'Technical implementation: Vue 3 with Nuxt 4 for server-side rendering and SEO. TypeScript throughout for type safety. i18n module for multi-language support with locale-based routing. Component-driven architecture with reusable form and list components.',
-      'Project status: codebase complete but not deployed to production. Repository available for code review. Demonstrates full-stack marketplace architecture, multi-step form handling, and internationalization patterns.',
+      'I built this because I wanted to understand how two-sided marketplaces work. Airbnb, Uber, Fiverr - they all connect people who need something with people who can provide it. But building one from scratch is harder than it looks.',
+      "The hard part: conditional forms. A customer posting a task needs different fields depending on what they're asking for. A plumber needs to know the problem type and urgency. A cleaner needs to know the space size and frequency. I built a form engine that shows/hides fields based on previous answers. When a tasker fills out their profile, the form adapts to show relevant skills and availability.",
+      "The technical challenge was making it work offline. Service providers might be in areas with bad connectivity. I used Nuxt 4's server-side rendering for fast initial loads, but the app needs to work even when the network drops. I implemented optimistic UI updates: when a user submits a form, it immediately shows success, then syncs with the server in the background.",
+      "What I learned: marketplaces are all about trust. Reviews, ratings, verification - these aren't just features, they're the foundation. Without them, nobody trusts the platform. I spent more time on the trust features than on the core marketplace logic, and that was the right call.",
     ],
   },
   {
@@ -102,12 +179,17 @@ export const projects: readonly Project[] = [
     ownership: 'independent',
     url: 'https://github.com/vitNapastiuk98/whitelabelRestaurant',
     technologies: ['Angular', 'NestJS', 'MongoDB', 'Stripe', 'JWT'],
+    relatedCaseStudies: [
+      {
+        label: 'INPS Personal Portal Serving Millions of Users',
+        path: '/case-studies/angular-enterprise-architecture',
+      },
+    ],
     details: [
-      'SaaS platform where each restaurant is a tenant with isolated data, custom subdomain (e.g., restaurant.platform.com), and branded UI. Built on Angular frontend with NestJS backend and MongoDB database.',
-      'Multi-tenant architecture: tenant identification via subdomain routing, data isolation at the database level, shared codebase serving multiple restaurants. Each tenant has independent menu, events, reservations, and branding configuration.',
-      'Key features: dynamic menu system with categories and item availability, event management with date/time/capacity, table reservation system with time slot management and conflict detection, admin dashboard for content updates and booking control.',
-      'White-label theming: configurable colors, logos, fonts, and layout per tenant. Stripe integration for payment processing. JWT authentication with role-based access control for admin and staff users.',
-      'Project status: fully functional but not deployed. Repository available for code review. Demonstrates SaaS architecture patterns including multi-tenancy, white-labeling, and subscription management.',
+      "I built this because I wanted to understand multi-tenant SaaS architecture. When you run a restaurant platform, you can't build a separate app for each restaurant. You need one codebase that serves many tenants, with each tenant seeing only their own data.",
+      "The hard part: data isolation. If tenant A logs in, they can't see tenant B's menus, reservations, or customer data. I used MongoDB with a tenant ID on every document, plus middleware that injects the tenant context into every request. This way, the business logic doesn't need to know about multi-tenancy - it just operates on \"the current tenant's data.\"",
+      "The other hard part: theming. Each restaurant wants its own colors, logo, and layout. I built a theming system where tenants can upload their logo, choose colors, and customize the layout. The frontend loads these settings on startup and applies them globally. It's not just CSS variables - the entire UI adapts based on the tenant's configuration.",
+      "What I learned: multi-tenant systems are all about boundaries. Every query, every mutation, every API call needs to respect tenant boundaries. One bug in the middleware could expose data across tenants. I wrote extensive tests to verify isolation, and even then, I found edge cases where the tenant context wasn't properly propagated.",
     ],
   },
 ];

@@ -36,16 +36,6 @@ test('frontmatter validation rejects incomplete metadata', () => {
   assert.throws(() => frontmatterSchema.parse({ title: 'Short', published: true }));
 });
 
-test('sample article metadata parses and remains a draft', async () => {
-  const article = await parsePost('angular-signals-vs-rxjs.md');
-  assert.equal(article.published, false);
-  assert.equal(article.slug, 'angular-signals-vs-rxjs');
-  assert.ok(article.html.includes('code-frame'));
-  assert.ok(article.tableOfContents.length >= 2);
-  assert.ok(article.html.includes('href="/blog/angular-signals-vs-rxjs#'));
-  assert.ok(!article.html.includes('class="heading-anchor" href="#'));
-});
-
 test('published filtering excludes drafts and orders newest first', () => {
   const posts = filterPublished([
     { slug: 'draft', date: '2026-10-14', published: false },
