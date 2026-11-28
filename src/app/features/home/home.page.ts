@@ -36,7 +36,7 @@ import { EngineeringSectionComponent } from '../engineering/engineering-section.
 
       <div class="hero-copy" data-hero-copy>
         <p class="hero-specialisms">
-          <strong>Frontend Architecture</strong> <i>/</i> Full-Stack <i>/</i> AI &amp; Real-Time
+          <strong>Applied AI</strong> <i>/</i> Software Architecture <i>/</i> Full-Stack Engineering
           Systems
         </p>
       </div>

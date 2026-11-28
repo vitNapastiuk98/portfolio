@@ -20,8 +20,8 @@ import { expertiseAreas } from '../../data/profile.data';
             <h2 id="expertise-heading">My Expertise</h2>
           </div>
           <p>
-            My work spans web applications, AI interfaces, real-time communication, and the services
-            behind them.
+            Building production systems across the stack — from AI-powered interfaces and real-time
+            platforms to the backend services that make them work.
           </p>
         </header>
       }
