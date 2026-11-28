@@ -11,9 +11,10 @@ describe('project publication controls', () => {
   });
 
   it('includes only approved projects in the public source manifest', () => {
-    expect(projects).toHaveLength(4);
-    expect(publicProjects).toHaveLength(4);
+    expect(projects).toHaveLength(5);
+    expect(publicProjects).toHaveLength(5);
     expect(publicProjects.map(({ slug }) => slug)).toEqual([
+      'interviewforge',
       'ts-reactivity-engine',
       'visual-kapital',
       'task-around-website',

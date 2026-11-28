@@ -18,6 +18,7 @@ describe('public engineering studies', () => {
       'accessibility',
       'angular-architectures',
       'angular-dependency-injection',
+      'interviewforge-local-ai-architecture',
       'reactive-consistency',
       'resilient-real-time-sessions',
       'ai-interface-state',

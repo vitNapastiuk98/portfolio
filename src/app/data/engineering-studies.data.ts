@@ -6,6 +6,10 @@ import { webPerformance } from './web-performance.data';
 import { opencvAnchoredAnnotations } from './opencv-anchored-annotations.data';
 
 export const engineeringStudies: readonly EngineeringStudy[] = [
+  webPerformance,
+  accessibilityStudy,
+  angularArchitecturesStudy,
+  angularDependencyInjection,
   {
     slug: 'interviewforge-local-ai-architecture',
     title: 'Privacy-first local AI architecture for interview prep',

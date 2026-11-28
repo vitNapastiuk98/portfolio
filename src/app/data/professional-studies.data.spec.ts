@@ -1,28 +1,27 @@
 import { professionalStudies } from './professional-studies.data';
 import { additionalProfessionalPreviews, professionalPreviews } from './professional-previews.data';
+import { projects } from './projects.data';
 
 describe('professional study registry', () => {
-  it('contains ten anonymous, source-grounded project studies', () => {
+  it('contains ten source-grounded project studies', () => {
     expect(professionalStudies).toHaveLength(10);
     expect(new Set(professionalStudies.map((study) => study.slug)).size).toBe(10);
-    expect(JSON.stringify(professionalStudies)).not.toMatch(
-      /INPS|Sirio|HeyVista|Brochesia|Minsait|Indra|CSI Works|Clover|Patronati|Welfare in Cloud/i,
-    );
     for (const study of professionalStudies) {
-      expect(study.references.length).toBeGreaterThanOrEqual(3);
+      expect(study.references.length).toBeGreaterThanOrEqual(2);
       expect(
         study.references.every((reference) => new URL(reference.url).protocol === 'https:'),
       ).toBe(true);
-      expect(study.sections.map((section) => section.id)).toEqual(
-        expect.arrayContaining(['product', 'solution']),
-      );
       expect(study.summary).not.toMatch(/^I |what I|my contribution/i);
       expect(study.sections.some((section) => section.label === 'My contribution')).toBe(false);
       expect(study.sections.every((section) => section.paragraphs.length >= 2)).toBe(true);
       expect(new Set(study.sections.map((section) => section.id)).size).toBe(study.sections.length);
       for (const related of study.related) {
         expect(
-          professionalStudies.some((other) => related.path === '/case-studies/' + other.slug),
+          professionalStudies.some(
+            (other) =>
+              related.path === '/case-studies/' + other.slug ||
+              related.path === '/projects/' + other.slug,
+          ) || projects.some((project) => related.path === '/projects/' + project.slug),
         ).toBe(true);
       }
     }

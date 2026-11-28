@@ -17,6 +17,7 @@ describe('static route manifest', () => {
     expect(projectRoute && 'getPrerenderParams' in projectRoute).toBe(true);
     if (projectRoute && 'getPrerenderParams' in projectRoute) {
       await expect(projectRoute.getPrerenderParams()).resolves.toEqual([
+        { slug: 'interviewforge' },
         { slug: 'ts-reactivity-engine' },
         { slug: 'visual-kapital' },
         { slug: 'task-around-website' },
