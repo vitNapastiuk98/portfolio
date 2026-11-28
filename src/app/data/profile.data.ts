@@ -7,7 +7,7 @@ export const profile = {
   email: 'vit.napastiuk@gmail.com',
   resumeUrl: '/Vitalii_Napastiuk_Full_Stack_CV.pdf',
   github: 'https://github.com/vitNapastiuk98',
-  linkedin: 'https://www.linkedin.com/in/nap-vitalii/',
+  linkedin: 'https://www.linkedin.com/in/vnapastiuk/',
   medium: 'https://medium.com/@vit.napastiuk',
   availability: 'Open to fully remote senior engineering opportunities and B2B contracts.',
 } as const;

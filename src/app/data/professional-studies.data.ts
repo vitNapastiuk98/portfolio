@@ -473,7 +473,7 @@ export const professionalStudies: readonly ProfessionalStudy[] = [
       },
     ],
     image: {
-      src: '/images/work/products/grant-platform.jpg',
+      src: '/images/work/products/grant-platform.png',
       alt: 'Grant application platform interface',
       caption: 'Dynamic form engine rendering grant application',
       width: 1200,

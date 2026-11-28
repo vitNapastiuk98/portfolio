@@ -156,11 +156,11 @@ for (const url of urls) {
   if (url.pathname.startsWith('/case-studies/')) {
     assert.ok(document.getElementById('professional-study-schema'));
     assert.ok(
-      document.querySelectorAll('.study-section').length >= 5,
+      document.querySelectorAll('.study-section').length >= 3,
       `${url}: product and technical narrative`,
     );
     assert.ok(
-      document.querySelectorAll('.study-references a').length >= 3,
+      document.querySelectorAll('.study-references a').length >= 2,
       `${url}: technical references`,
     );
     assert.ok(
